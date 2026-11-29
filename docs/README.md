@@ -24,6 +24,7 @@
 | 这个仓怎么来的 | [adr/ADR-001-仓库拆分与历史迁移.md](adr/ADR-001-仓库拆分与历史迁移.md)、[migration.md](migration.md)（含第二批：旧仓未合并分支怎么搬的） |
 | 为什么这么排、为什么不回旧仓 | [adr/ADR-002-对齐旧仓与分支保护.md](adr/ADR-002-对齐旧仓与分支保护.md) |
 | 主智能体怎么接进 Nexent | [../agent/README.md](../agent/README.md)（提示词、工具白名单、3 份会话样例、故障表） |
+| 本周审核、联调进度与阻塞 | [handoff/W3-周报-2026-11-22.md](handoff/W3-周报-2026-11-22.md)（11/16 起持续更新）与 [T1 执行单](handoff/W3-T1-PR审核与联调.md) |
 | 每周闸门收在哪、结论是什么 | [handoff/W2-周报-2026-11-15.md](handoff/W2-周报-2026-11-15.md)（W2；W1 见 `W1-周报-2026-11-08.md`） |
 | 封版前逐项核对 R1–R5 与材料清单 | [release-checklist-v1.0.md](release-checklist-v1.0.md)（W4 T3-2） |
 | 演示视频怎么录、分镜与开拍预检 | [w4-video-storyboard.md](w4-video-storyboard.md)（W4 T3-1） |
