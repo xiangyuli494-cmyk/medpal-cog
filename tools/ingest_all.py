@@ -139,6 +139,10 @@ json.dumps(card, ensure_ascii=False, indent=2), encoding="utf-8",
     print("  跨文档本体:", grown["docs"], "份文档 /", grown["triples"], "条新三元组",
           grown["skipped"] or "")
     print("  表格与指南:", ext["triples"], "条新三元组（重复跳过", ext["duplicate"], "条）")
+    if ext.get("derivations"):
+        print("  联合依据（标题+正文，单锚点不完整）:", len(ext["derivations"]), "条")
+        for d in ext["derivations"]:
+            print("   ", d["text"], "|", d["derivation"]["rule"], "|", d["triple_id"])
     if ext["unresolved"]:
         print("  写不出实体（等对齐）:", len(ext["unresolved"]), "处")
 

@@ -137,3 +137,55 @@ def test_guide_registry_symptom_dropped_before_is_now_added(conn):
     assert got["SYM-HEART"] == "烧心", "head_label 要存中文正名，不是表面词「反酸」"
     assert "SYM-EPI" in got, "「上腹隐痛」那条也要在"
     assert not [u for u in stats["unresolved"] if "反酸" in u], stats["unresolved"]
+
+
+def test_guide_derivation_records_both_anchors(conn):
+    """标题给科室、正文给症状：单锚点契约不完整，必须把两段和规则一起交出来。
+
+    评审 #31 例2：`SYM-HEART belongs_to_dept DEP-GI` 只引正文 p1.pre，原文没有科室名；
+    科室在标题 `p1.h1`。这里要求 stats 里带 derivation，审计/评审能回放两段依据。
+    """
+    _anchors(
+        conn,
+        [
+            {
+                "anchor_id": "AST-GUIDE#p1.pre",
+                "kind": "page",
+                "text": "这是就诊指南前言：患者出现上腹隐痛、反酸烧心症状，建议及时就诊。",
+            },
+            {
+                "anchor_id": "AST-GUIDE#p1.h1",
+                "kind": "heading",
+                "text": "第一章 消化内科就诊指南",
+            },
+        ],
+    )
+    stats = {"triples": 0, "duplicate": 0, "unresolved": [], "added": []}
+    ontology_extend.grow_from_guides(conn, "v1.0", stats)
+
+    ders = stats.get("derivations") or []
+    assert ders, "没有记录联合依据"
+    sym_heart = [d for d in ders if d["text"].startswith("烧心 ")]
+    assert sym_heart, [d["text"] for d in ders]
+    roles = {a["role"]: a["anchor_id"] for a in sym_heart[0]["derivation"]["anchors"]}
+    assert roles["department"] == "AST-GUIDE#p1.h1"
+    assert roles["symptom"] == "AST-GUIDE#p1.pre"
+    assert sym_heart[0]["derivation"]["rule"] == "guide_heading_dept + body_symptom"
+
+
+def test_guide_without_dept_heading_adds_nothing(conn):
+    """没有科室标题时不能凭正文猜科室：宁可不入图，也不做「症状→某科」的臆测。"""
+    _anchors(
+        conn,
+        [
+            {
+                "anchor_id": "AST-GUIDE#p1.pre",
+                "kind": "page",
+                "text": "这是就诊指南前言：患者出现上腹隐痛、反酸烧心症状，建议及时就诊。",
+            }
+        ],
+    )
+    stats = {"triples": 0, "duplicate": 0, "unresolved": [], "added": []}
+    ontology_extend.grow_from_guides(conn, "v1.0", stats)
+    assert stats["triples"] == 0, stats
+    assert not stats.get("derivations"), stats

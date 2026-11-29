@@ -141,7 +141,19 @@ REL_TYPES = {
 }
 
 
-def _add(conn, head, rel, tail, confidence, asset_id, anchor_id, version, stats, note=""):
+def _add(
+    conn,
+    head,
+    rel,
+    tail,
+    confidence,
+    asset_id,
+    anchor_id,
+    version,
+    stats,
+    note="",
+    derivation=None,
+):
     if not head or not tail or head["id"] == tail["id"] or head["label"] == tail["label"]:
         return False
     # schema §3.1：头尾类型错了不是「数据质量问题」，是写坏了。挡在这里，别等下游发现。
@@ -169,14 +181,18 @@ def _add(conn, head, rel, tail, confidence, asset_id, anchor_id, version, stats,
     )
     if tid:
         stats["triples"] += 1
-        stats["added"].append(
-            {
-                "triple_id": tid,
-                "text": f"{head['label']} -[{rel}]-> {tail['label']}",
-                "note": note,
-                "anchor_id": anchor_id,
-            }
-        )
+        item = {
+            "triple_id": tid,
+            "text": f"{head['label']} -[{rel}]-> {tail['label']}",
+            "note": note,
+            "anchor_id": anchor_id,
+        }
+        if derivation:
+            # 单锚点契约承载不了的联合依据（如「标题给科室 + 正文给症状」），
+            # 把两段锚点和派生规则一起交出来，供审计/评审回放；不改三元组 schema。
+            item["derivation"] = derivation
+            stats.setdefault("derivations", []).append(item)
+        stats["added"].append(item)
         return True
     stats["duplicate"] += 1
     return False
@@ -471,10 +487,12 @@ def grow_from_guides(conn, version: str, stats: dict) -> None:
             continue
         anchors = card.get("anchors") or []
         dept_label = None
+        dept_anchor = None
         for a in anchors:
             m = re.search(r"([\u4e00-\u9fa5]{2,8}科)就诊指南", a.get("text", ""))
             if m:
                 dept_label = m.group(1)
+                dept_anchor = a["anchor_id"]
                 break
         if not dept_label:
             continue
@@ -504,6 +522,14 @@ def grow_from_guides(conn, version: str, stats: dict) -> None:
                         version,
                         stats,
                         note="就诊指南:症状归口",
+                        derivation={
+                            "rule": "guide_heading_dept + body_symptom",
+                            "anchors": [
+                                {"anchor_id": dept_anchor, "role": "department"},
+                                {"anchor_id": a["anchor_id"], "role": "symptom"},
+                            ],
+                            "why": "单句只给出症状清单，科室名在标题锚点；两段联合才成立",
+                        },
                     )
 
     # ② 指南正文：「X 是本病/该病的主要症状」，头取该文档标题里的疾病
