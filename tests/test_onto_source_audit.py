@@ -137,3 +137,75 @@ def test_guide_derivation_marks_both_anchors(conn):
     assert item["verdict"] == "derived"
     roles = {a["role"]: a["anchor_id"] for a in item["derivation_anchors"]}
     assert roles == {"department": "G1#p1.h1", "symptom": "G1#p1.pre"}
+
+
+def test_heading_does_not_supply_missing_exam(conn):
+    _asset(
+        conn,
+        "A1",
+        "消化性溃疡临床路径",
+        [
+            {"anchor_id": "A1#h", "kind": "heading", "text": "消化性溃疡临床路径"},
+            {
+                "anchor_id": "A1#p",
+                "kind": "sentence",
+                "text": "本段仅描述挂号流程，没有任何检查项目。",
+            },
+        ],
+    )
+    _triple(
+        conn,
+        {"id": "K27", "type": "Disease", "label": "消化性溃疡"},
+        "requires_exam",
+        {"id": "EX-GASTRO", "type": "Exam", "label": "胃镜"},
+        "A1",
+        "A1#p",
+    )
+    item = audit.audit(Path(conn.execute("PRAGMA database_list").fetchone()["file"]))["items"][0]
+    assert item["verdict"] not in {"supported", "derived"}
+
+
+def test_generic_hp_detection_does_not_prove_breath_test(conn):
+    conn.execute(
+        "INSERT INTO alias VALUES (?,?,?,?,?)",
+        ("幽门螺杆菌检测", "EX-HP-BT", "local", "Exam", 0.85),
+    )
+    _asset(
+        conn,
+        "A1",
+        "消化性溃疡路径",
+        [{"anchor_id": "A1#p", "text": "消化性溃疡需做幽门螺杆菌检测"}],
+    )
+    _triple(
+        conn,
+        {"id": "K27", "type": "Disease", "label": "消化性溃疡"},
+        "requires_exam",
+        {"id": "EX-HP-BT", "type": "Exam", "label": "幽门螺杆菌呼气试验"},
+        "A1",
+        "A1#p",
+    )
+    item = audit.audit(Path(conn.execute("PRAGMA database_list").fetchone()["file"]))["items"][0]
+    assert item["verdict"] not in {"supported", "derived"}
+
+
+def test_wrong_section_cannot_pass_department_audit(conn):
+    _asset(
+        conn,
+        "G1",
+        "test_guide",
+        [
+            {"anchor_id": "G1#p1.h1", "kind": "heading", "text": "第一章 消化内科就诊指南"},
+            {"anchor_id": "G1#p2.h1", "kind": "heading", "text": "第二章 泌尿外科就诊指南"},
+            {"anchor_id": "G1#p2.pre", "kind": "page", "text": "患者出现上腹隐痛症状，建议就诊。"},
+        ],
+    )
+    _triple(
+        conn,
+        {"id": "SYM-EPI", "type": "Symptom", "label": "上腹隐痛"},
+        "belongs_to_dept",
+        {"id": "DEP-GI", "type": "Department", "label": "消化内科"},
+        "G1",
+        "G1#p2.pre",
+    )
+    item = audit.audit(Path(conn.execute("PRAGMA database_list").fetchone()["file"]))["items"][0]
+    assert item["verdict"] not in {"supported", "derived"}

@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "mcp-server"))
 
 import store  # noqa: E402
+from guide_context import department_context  # noqa: E402
 
 GUIDE_DEPT = re.compile(r"([一-龥]{2,8}科)就诊指南")
 
@@ -31,10 +32,7 @@ def _clean(label: str) -> str:
 
 
 def _aliases(conn, code: str) -> set[str]:
-    return {
-        r["surface"]
-        for r in conn.execute("SELECT surface FROM alias WHERE code = ?", (code,))
-    }
+    return {r["surface"] for r in conn.execute("SELECT surface FROM alias WHERE code = ?", (code,))}
 
 
 def _load_cards(conn) -> dict:
@@ -55,9 +53,9 @@ def classify(conn, row, cards) -> dict:
     tail = _clean(row["tail_label"])
     item = {
         "triple_id": row["triple_id"],
-        "head": f'{head}({row["head_id"]})',
+        "head": f"{head}({row['head_id']})",
         "rel": row["rel"],
-        "tail": f'{tail}({row["tail_id"]})',
+        "tail": f"{tail}({row['tail_id']})",
         "asset_id": row["asset_id"],
         "anchor_id": row["anchor_id"],
         "anchor_text": text[:300],
@@ -69,6 +67,11 @@ def classify(conn, row, cards) -> dict:
 
     # aligned_to_standard 的依据是标准/别名表；文档锚点通常只提到病名。
     if row["rel"] == "aligned_to_standard":
+        if anchor.get("kind") == "mapping":
+            item.update(
+                verdict="standard_only", reason="project_alias_mapping_not_clinical_evidence"
+            )
+            return item
         if row["tail_id"].replace("ICD10-", "") in text or head in text:
             item.update(verdict="supported", reason="anchor_mentions_disease_or_code")
         else:
@@ -77,27 +80,27 @@ def classify(conn, row, cards) -> dict:
 
     # 就诊指南：标题给科室、正文给症状，单锚点承载不了，标注两段。
     if row["rel"] == "belongs_to_dept" and row["head_type"] == "Symptom":
-        dept_anchor = None
-        for aid, a in card["anchors"].items():
-            m = GUIDE_DEPT.search(a.get("text", ""))
-            if m and m.group(1) == tail:
-                dept_anchor = aid
-                break
-        if dept_anchor and head in text:
+        context = department_context(list(card["anchors"].values()), anchor)
+        if context and context[0] == tail and head in text:
             item.update(
                 verdict="derived",
                 reason="guide_heading_dept + body_symptom",
                 derivation_anchors=[
-                    {"anchor_id": dept_anchor, "role": "department"},
+                    {"anchor_id": context[1], "role": "department"},
                     {"anchor_id": row["anchor_id"], "role": "symptom"},
                 ],
             )
             return item
+        if not (head in text and tail in text):
+            item.update(verdict="partial", reason="department_context_missing_or_mismatched")
+            return item
 
     head_terms = {head} | _aliases(conn, row["head_id"])
     tail_terms = {tail} | _aliases(conn, row["tail_id"])
-    head_seen = any(t and t in text for t in head_terms) or head in card["title"]
-    tail_seen = any(t and t in text for t in tail_terms) or tail in card["title"]
+    if row["tail_id"] == "EX-HP-BT":
+        tail_terms = {t for t in tail_terms if "呼气" in t}
+    head_seen = any(t and t in text for t in head_terms)
+    tail_seen = any(t and t in text for t in tail_terms)
     if head_seen and tail_seen:
         item.update(verdict="supported", reason="anchor_contains_head_and_tail")
         return item
@@ -111,7 +114,7 @@ def classify(conn, row, cards) -> dict:
         ):
             context_anchor = aid
             break
-    if context_anchor and (head_seen or tail_seen):
+    if context_anchor and tail_seen:
         item.update(
             verdict="derived",
             reason="context_heading + evidence_anchor",
@@ -169,15 +172,17 @@ def main() -> int:
         newline="\n",
     )
     print(
-        "version:", result["version"],
-        "| active:", result["active"],
-        "| counts:", result["counts"],
+        "version:",
+        result["version"],
+        "| active:",
+        result["active"],
+        "| counts:",
+        result["counts"],
     )
     for it in result["items"]:
         if it["verdict"] != "supported":
             print(
-                f"  [{it['verdict']}] {it['head']} -[{it['rel']}]-> {it['tail']} "
-                f"| {it['reason']}"
+                f"  [{it['verdict']}] {it['head']} -[{it['rel']}]-> {it['tail']} | {it['reason']}"
             )
     return 0
 

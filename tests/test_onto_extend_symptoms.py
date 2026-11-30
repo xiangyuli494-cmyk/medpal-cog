@@ -189,3 +189,70 @@ def test_guide_without_dept_heading_adds_nothing(conn):
     ontology_extend.grow_from_guides(conn, "v1.0", stats)
     assert stats["triples"] == 0, stats
     assert not stats.get("derivations"), stats
+
+
+@pytest.mark.parametrize(
+    "second_title,expected",
+    [
+        ("第二章 泌尿外科就诊指南", "泌尿外科"),
+        ("第二章 挂号流程", None),
+    ],
+)
+def test_guide_uses_own_section(conn, second_title, expected):
+    _anchors(
+        conn,
+        [
+            {"anchor_id": "AST-GUIDE#p1.h1", "kind": "heading", "text": "第一章 消化内科就诊指南"},
+            {"anchor_id": "AST-GUIDE#p2.h1", "kind": "heading", "text": second_title},
+            {
+                "anchor_id": "AST-GUIDE#p2.pre",
+                "kind": "page",
+                "text": "患者出现上腹隐痛症状，建议及时就诊。",
+            },
+        ],
+    )
+    stats = {"triples": 0, "duplicate": 0, "unresolved": [], "added": []}
+    ontology_extend.grow_from_guides(conn, "v1.0", stats)
+    rows = conn.execute(
+        "SELECT tail_label FROM triple WHERE asset_id='AST-GUIDE' AND rel='belongs_to_dept'"
+    ).fetchall()
+    assert [r["tail_label"] for r in rows] == ([expected] if expected else [])
+
+
+def test_page_preamble_with_multiple_departments_is_unresolved(conn):
+    _anchors(
+        conn,
+        [
+            {"anchor_id": "AST-GUIDE#p1.h1", "kind": "heading", "text": "消化内科就诊指南"},
+            {"anchor_id": "AST-GUIDE#p1.h2", "kind": "heading", "text": "泌尿外科就诊指南"},
+            {
+                "anchor_id": "AST-GUIDE#p1.pre",
+                "kind": "page",
+                "text": "患者出现上腹隐痛症状，建议就诊。",
+            },
+        ],
+    )
+    stats = {"triples": 0, "duplicate": 0, "unresolved": [], "added": []}
+    ontology_extend.grow_from_guides(conn, "v1.0", stats)
+    assert stats["triples"] == 0
+    assert stats["unresolved"]
+
+
+def test_numbered_subsections_preserve_department_chapter(conn):
+    _anchors(
+        conn,
+        [
+            {
+                "anchor_id": "AST-GUIDE#p1.pre",
+                "kind": "page",
+                "text": "患者出现上腹隐痛症状，建议就诊。",
+            },
+            {"anchor_id": "AST-GUIDE#p1.h1", "kind": "heading", "text": "第一章 消化内科就诊指南"},
+            {"anchor_id": "AST-GUIDE#p1.h2", "kind": "heading", "text": "1.1 胃镜检查准备"},
+        ],
+    )
+    stats = {"triples": 0, "duplicate": 0, "unresolved": [], "added": []}
+    ontology_extend.grow_from_guides(conn, "v1.0", stats)
+    assert stats["triples"] == 1
+    row = conn.execute("SELECT tail_label FROM triple WHERE asset_id='AST-GUIDE'").fetchone()
+    assert row["tail_label"] == "消化内科"

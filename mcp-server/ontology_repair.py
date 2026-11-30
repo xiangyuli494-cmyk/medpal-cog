@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import uuid
@@ -32,11 +33,20 @@ DEPRECATE = {
     ("K29", "requires_exam", "EX-HP-BT"): "命中的呼气试验句在 K27 路径里，未提胃炎",
     ("R10.1", "has_symptom", "SYM-EPI"): "命中的上腹隐痛句在 K27 路径里，未提上腹部痛",
     ("SYM-EPI", "diagnosed_by", "K27"): "「确诊依赖胃镜」是 K27 的检查句，不是症状诊断",
-    ("K27", "requires_exam", "EX-36cc73"): "与 EX-HP-BT 同义，重复节点；保留已有呼气试验边",
 }
 
 # (head_id, rel, tail_id) -> (asset_id, anchor_id, 理由)
 RESOURCE = {
+    ("K21", "aligned_to_standard", "ICD10-K21"): (
+        "AST-LOCAL-ICD-MAPPING",
+        "AST-LOCAL-ICD-MAPPING#K21",
+        "改引项目别名表映射，非临床事实证据",
+    ),
+    ("K29", "aligned_to_standard", "ICD10-K29"): (
+        "AST-LOCAL-ICD-MAPPING",
+        "AST-LOCAL-ICD-MAPPING#K29",
+        "改引项目别名表映射，非临床事实证据",
+    ),
     ("K27", "belongs_to_dept", "DEP-GI"): (
         "AST-2026-5c2a0d",
         "AST-2026-5c2a0d#s2.p1.c1",
@@ -58,9 +68,9 @@ RESOURCE = {
         "pathway_05 检查项目行列出「胃镜」",
     ),
     ("K27", "requires_exam", "EX-HP-BT"): (
-        "AST-2026-5c2a0d",
-        "AST-2026-5c2a0d#s3.p1.c1",
-        "pathway_05 检查项目行列出「幽门螺杆菌检测」",
+        "AST-2026-000137",
+        "AST-2026-000137#s3.p1.c1",
+        "pathway_k27 明写「消化性溃疡患者需要做幽门螺杆菌呼气试验」",
     ),
     ("K21", "requires_exam", "EX-GASTRO"): (
         "AST-2026-17b719",
@@ -78,21 +88,42 @@ RESOURCE = {
 #        asset, anchor, conf, 理由)
 NEW = [
     (
-        "K27", "消化性溃疡", "Disease",
-        "has_symptom", "SYM-EPI", "上腹隐痛", "Symptom",
-        "AST-2026-000137", "AST-2026-000137#s2.p1.c2", 0.9,
+        "K27",
+        "消化性溃疡",
+        "Disease",
+        "has_symptom",
+        "SYM-EPI",
+        "上腹隐痛",
+        "Symptom",
+        "AST-2026-000137",
+        "AST-2026-000137#s2.p1.c2",
+        0.9,
         "pathway_k27 「上腹隐痛常于夜间加重，进食后可暂时缓解」",
     ),
     (
-        "K27", "消化性溃疡", "Disease",
-        "has_symptom", "R10.1", "上腹部痛", "Symptom",
-        "AST-2026-036164", "AST-2026-036164#p1.s2.p1", 0.85,
+        "K27",
+        "消化性溃疡",
+        "Disease",
+        "has_symptom",
+        "R10.1",
+        "上腹部痛",
+        "Symptom",
+        "AST-2026-036164",
+        "AST-2026-036164#p1.s2.p1",
+        0.85,
         "pdf_01 「上腹部疼痛是本病的主要症状」，本病=消化性溃疡（p1.pre 标题）",
     ),
     (
-        "K27", "消化性溃疡", "Disease",
-        "requires_exam", "EX-PATH", "病理检查", "Exam",
-        "AST-2026-000137", "AST-2026-000137#s2.p1.c3", 0.85,
+        "K27",
+        "消化性溃疡",
+        "Disease",
+        "requires_exam",
+        "EX-PATH",
+        "病理检查",
+        "Exam",
+        "AST-2026-000137",
+        "AST-2026-000137#s2.p1.c3",
+        0.85,
         "pathway_k27 「确诊依赖胃镜检查与病理」",
     ),
 ]
@@ -101,7 +132,7 @@ NEW = [
 # v1.1 归一：同义写法落回已有节点，避免以后再长出重复节点。
 # 放在 repair 而不是 seed：seed 的别名表是 v0.9/v1.0 基线的一部分，不能改。
 REPAIR_ALIASES = [
-    ("幽门螺杆菌检测", "EX-HP-BT", "local", "Exam", 0.85),
+    ("幽门螺杆菌检测", "EX-36cc73", "local", "Exam", 0.85),
     ("上腹部疼痛", "R10.1", "ICD-10", "Symptom", 0.92),
     ("病理", "EX-PATH", "local", "Exam", 0.8),
 ]
@@ -158,6 +189,15 @@ def plan(conn) -> tuple[list[dict], list[dict]]:
                     "action": "skip",
                     "triple": f"{head} -[{rel}]-> {tail}",
                     "why": "不在活跃集",
+                }
+            )
+            continue
+        if asset_id == "AST-LOCAL-ICD-MAPPING" and not store.get_asset(conn, asset_id):
+            reasons.append(
+                {
+                    "action": "skip",
+                    "triple": f"{head} -[{rel}]-> {tail}",
+                    "why": "项目映射依据缺失，未猜测来源",
                 }
             )
             continue
@@ -219,6 +259,36 @@ def apply(version: str = "v1.1", note: str = "") -> dict:
         cur = store.current_version(conn)
         if cur and cur["version"] == version:
             return {"ok": True, "already": True, "version": version}
+        # Local mapping evidence is explicitly an alias-table export, not a clinical citation.
+        mapping_asset = "AST-LOCAL-ICD-MAPPING"
+        mapping_anchors = []
+        for code, label in [("K21", "胃食管反流病"), ("K29", "胃炎")]:
+            if conn.execute(
+                "SELECT 1 FROM alias WHERE code=? AND scheme='ICD-10'", (code,)
+            ).fetchone():
+                aid = f"{mapping_asset}#{code}"
+                mapping_anchors.append(
+                    {
+                        "anchor_id": aid,
+                        "kind": "mapping",
+                        "text": (
+                            f"项目别名表映射：{label} → ICD-10 {code}；"
+                            "仅作实体编码归一，非临床事实证据。"
+                        ),
+                    }
+                )
+        if mapping_anchors:
+            store.upsert_asset(
+                conn,
+                {
+                    "asset_id": mapping_asset,
+                    "title": "项目ICD-10别名映射表（非临床资料）",
+                    "modality": "table",
+                    "source": {"type": "project_mapping", "path": "mcp-server/seed.py"},
+                    "anchors": mapping_anchors,
+                },
+            )
+        conn.execute("DELETE FROM alias WHERE surface='幽门螺杆菌检测' AND code='EX-HP-BT'")
         for surface, code, scheme, etype, conf in REPAIR_ALIASES:
             conn.execute(
                 "INSERT OR REPLACE INTO alias "
@@ -241,7 +311,7 @@ def apply(version: str = "v1.1", note: str = "") -> dict:
     res = server.onto_commit(
         diff_id=diff_id,
         version=version,
-        note=note or "v1.1 来源修复：废弃无依据边 / 换源 / 补可支持边",
+        note=note or f"{version} 来源修复：废弃无依据边 / 换源 / 补可支持边",
     )
     if res.get("ok"):
         REASONS.parent.mkdir(parents=True, exist_ok=True)
@@ -259,7 +329,11 @@ def apply(version: str = "v1.1", note: str = "") -> dict:
 
 
 def main() -> int:
-    res = apply()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", default="v1.1", help="新版本号；已有 v1.1 的库应显式传入 v1.2")
+    parser.add_argument("--note", default="")
+    args = parser.parse_args()
+    res = apply(version=args.version, note=args.note)
     print(json.dumps(res, ensure_ascii=False, indent=2))
     return 0 if res.get("ok") else 1
 

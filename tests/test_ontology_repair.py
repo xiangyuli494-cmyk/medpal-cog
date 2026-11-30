@@ -110,3 +110,46 @@ def test_repair_is_idempotent(fresh_db, monkeypatch, tmp_path):
     assert repair.apply()["ok"]
     again = repair.apply()
     assert again.get("already") is True, again
+
+
+def test_repair_preserves_generic_test_and_records_mapping_origin(fresh_db, monkeypatch, tmp_path):
+    conn = store.connect()
+    for code, label in [("EX-36cc73", "幽门螺杆菌检测"), ("EX-HP-BT", "幽门螺杆菌呼气试验")]:
+        _add(
+            conn,
+            {"id": "K27", "type": "Disease", "label": "消化性溃疡"},
+            "requires_exam",
+            {"id": code, "type": "Exam", "label": label},
+        )
+    _add(
+        conn,
+        {"id": "K21", "type": "Disease", "label": "胃食管反流病"},
+        "aligned_to_standard",
+        {"id": "ICD10-K21", "type": "Standard", "label": "K21"},
+    )
+    conn.executemany(
+        "INSERT INTO alias VALUES (?,?,?,?,?)",
+        [
+            ("胃食管反流病", "K21", "ICD-10", "Disease", 1.0),
+            ("幽门螺杆菌检测", "EX-HP-BT", "local", "Exam", 0.85),
+        ],
+    )
+    store.snapshot(conn, "v1.1", "legacy repair")
+    conn.close()
+    monkeypatch.setattr(repair, "REASONS", tmp_path / "reasons.json")
+    assert repair.apply(version="v1.2")["ok"]
+    conn = store.connect()
+    generic = repair._row(conn, "K27", "requires_exam", "EX-36cc73")
+    specific = repair._row(conn, "K27", "requires_exam", "EX-HP-BT")
+    mapping = repair._row(conn, "K21", "aligned_to_standard", "ICD10-K21")
+    assert generic is not None
+    assert specific["asset_id"] == "AST-2026-000137"
+    assert mapping["asset_id"] == "AST-LOCAL-ICD-MAPPING"
+    asset = store.get_asset(conn, mapping["asset_id"])
+    assert asset["source"]["type"] == "project_mapping"
+    assert asset["anchors"][0]["kind"] == "mapping"
+    codes = {r[0] for r in conn.execute("SELECT code FROM alias WHERE surface='幽门螺杆菌检测'")}
+    assert codes == {"EX-36cc73"}
+    assert store.current_version(conn)["version"] == "v1.2"
+    conn.close()
+    assert repair.apply(version="v1.2").get("already") is True

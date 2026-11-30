@@ -32,6 +32,7 @@ import re
 from pathlib import Path
 
 import store
+from guide_context import department_context
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -486,17 +487,6 @@ def grow_from_guides(conn, version: str, stats: dict) -> None:
         if not card:
             continue
         anchors = card.get("anchors") or []
-        dept_label = None
-        dept_anchor = None
-        for a in anchors:
-            m = re.search(r"([\u4e00-\u9fa5]{2,8}科)就诊指南", a.get("text", ""))
-            if m:
-                dept_label = m.group(1)
-                dept_anchor = a["anchor_id"]
-                break
-        if not dept_label:
-            continue
-        dept_id = _typed_id(conn, dept_label, "Department") or _slug("DEP-", dept_label)
         for a in anchors:
             text = a.get("text", "")
             if "症状" not in text or "就诊" not in text:
@@ -505,6 +495,12 @@ def grow_from_guides(conn, version: str, stats: dict) -> None:
             m = re.search(r"出现([^。，]*?)症状", text)
             if not m:
                 continue
+            context = department_context(anchors, a)
+            if context is None:
+                stats["unresolved"].append(f"{a['anchor_id']}: 科室标题范围不明，未生成归口关系")
+                continue
+            dept_label, dept_anchor = context
+            dept_id = _typed_id(conn, dept_label, "Department") or _slug("DEP-", dept_label)
             for name in [x.strip() for x in re.split(r"[、和]", m.group(1)) if x.strip()]:
                 sids = _symptom_ids(conn, name)
                 if not sids:
