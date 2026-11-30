@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-01",
+  "reviewed_heads": {
+    "31": "8a892fdfe9e3de036578417f5f96c7f29f51d5a5",
+    "40": "08a58a94d86f5843527fb38b3906b672256b50e1"
+  },
+  "base_main": "6ef926b8c39eac7f90f73d2df19934e749c0bbff",
+  "runtime": {
+    "python": "3.12",
+    "pymupdf": "1.26.6"
+  },
+  "validation_environment": "isolated clone; no live database reset or platform deployment",
+  "red_regressions": "4 failed before fixes: missing exam text, generic HP, wrong department audit, cross-section extraction",
+  "tests": {
+    "passed": 169,
+    "skipped": 0
+  },
+  "ruff": "passed",
+  "ontology": {
+    "v0.9": 37,
+    "v1.0": 44,
+    "v1.1": 40
+  },
+  "asset_cards": 70,
+  "database_assets_after_repair": 71,
+  "final_acceptance": {
+    "pass": 22,
+    "fail": 3,
+    "manual": 3,
+    "failed": [
+      "A-07: 40 < 50",
+      "B-05: 0.476 < 0.85",
+      "B-08: 0.462 < 0.95"
+    ]
+  },
+  "steps": [
+    {
+      "step": "seed",
+      "command": [
+        "python",
+        "mcp-server/seed.py",
+        "--reset"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "ingest",
+      "command": [
+        "python",
+        "tools/ingest_all.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "skeleton",
+      "command": [
+        "python",
+        "skeleton.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "pytest",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests",
+        "-o",
+        "addopts=",
+        "-q",
+        "-rs"
+      ],
+      "exit_code": 0,
+      "result": "169 passed, 0 skipped; final full-suite run after adding the upgrade regression"
+    },
+    {
+      "step": "ruff",
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "repair",
+      "command": [
+        "python",
+        "mcp-server/ontology_repair.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "audit",
+      "command": [
+        "python",
+        "tools/onto_source_audit.py",
+        "--out",
+        "tmp/integration-review/source-audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "paths",
+      "command": [
+        "python",
+        "tools/t1_check_paths.py",
+        "--out",
+        "tmp/integration-review/paths.json"
+      ],
+      "exit_code": 1
+    },
+    {
+      "step": "eval-v1",
+      "command": [
+        "python",
+        "eval/run_eval.py",
+        "--dataset",
+        "eval/dataset/v1.jsonl",
+        "--out",
+        "tmp/integration-review/eval-v1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "eval-v0",
+      "command": [
+        "python",
+        "eval/run_eval.py",
+        "--dataset",
+        "eval/dataset/v0.jsonl",
+        "--out",
+        "tmp/integration-review/eval-v0"
+      ],
+      "exit_code": 0
+    },
+    {
+      "step": "final",
+      "command": [
+        "python",
+        "tools/acceptance.py",
+        "--stage",
+        "final",
+        "--with-eval",
+        "--no-seed"
+      ],
+      "exit_code": 1
+    }
+  ]
+}

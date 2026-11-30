@@ -1,0 +1,34 @@
+验收档位：final（评测阈值 套用）
+------------------------------------------------------------------------
+[PASS] A-01 pytest 全绿                      ｜ 退出码 0
+[PASS] A-02 骨架五步跑通                         ｜ OK
+[PASS] A-03 10 工具契约（服务端 + 智能体白名单 + 评估器四道闸） ｜ 名字齐且白名单一致；评估器 过
+[PASS] A-04 种子库可查                          ｜ 71 卡
+[PASS] A-05 资产卡 ≥61 张                      ｜ 70 张
+[PASS] A-06 Asset Card 入库 ≥61              ｜ 71 行（tools/ingest_all.py）
+[FAIL] A-07 活跃三元组 ≥50                      ｜ 40 条
+[PASS] A-08 三元组全部带锚点                       ｜ 40/40
+[PASS] A-09 本体快照 ≥2 个                      ｜ 3 个，当前 v1.1
+[PASS] A-10 三类样本各 ≥20                      ｜ 20/20/20
+[PASS] A-11 三个 Skill 包齐                    ｜ 3/3 有 SKILL.md
+[PASS] A-12 MCP 工具 10 个                    ｜ 10
+[PASS] A-13 必备文档/入口齐（25 项）                 ｜ 全在
+[PASS] A-14 评测集 ≥30 条                      ｜ v1.jsonl 30 条
+[PASS] A-15 .env 未入库                       ｜ 干净
+[PASS] A-16 无 >2MB 文件入库                    ｜ 干净
+[PASS] B-00 评测可运行                          ｜ n=30，18.7 ms/题
+[PASS] B-01 accuracy_dept ≥0.85            ｜ 1.000
+[PASS] B-02 accuracy_exam ≥0.80            ｜ 1.000
+[PASS] B-03 exams_strict ≥0.65             ｜ 1.000
+[PASS] B-04 conflict_recall ≥0.80          ｜ 1.000
+[FAIL] B-05 evidence_recall ≥0.85          ｜ 0.476
+[PASS] B-06 trace_completeness ≥0.85       ｜ 1.000
+[PASS] B-07 平均时延 ≤8000 ms                  ｜ 19 ms
+[FAIL] B-08 同口径不回退 ≥0.95                   ｜ 最低 0.462（evidence_recall）
+------------------------------------------------------------------------
+[MANUAL] M-1 容器数：docker ps -q | wc -l  →  ≥13
+[MANUAL] M-2 MCP 远程可达：容器内 curl -s -X POST http://host.docker.internal:8090/mcp -H "content-type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"probe","version":"0"}}}'  →  serverInfo.name=medpal-cog
+[MANUAL] M-3 控制台工具可见：http://localhost:3000 工具列表 = 10 个；一次对话回答含三行固定格式
+------------------------------------------------------------------------
+PASS 22 / FAIL 3 / MANUAL 3
+未通过：A-07(活跃三元组 ≥50)、B-05(evidence_recall ≥0.85)、B-08(同口径不回退 ≥0.95)
