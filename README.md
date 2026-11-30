@@ -1,7 +1,7 @@
 # MedPal-Cog · 可进化医疗决策智能体
 
 > **赛题3**｜基于华为 ModelEngine Nexent 打造可进化决策智能体
-> 三人（T1 队长 / T2 / T3）· **2026-11-30 交付** · 本仓是赛题3 的唯一交付仓
+> 三人（T1 队长 / T2 / T3）· 计划截止 **2026-11-30**；最新集成复测 **2026-12-01** · 本仓是赛题3 的唯一交付仓
 
 只切一条链路：**门诊主诉 → 跨文档取证 → 科室与检查建议**。把赛题四条要求各做成一件能跑、能验、能溯源的东西：
 
@@ -14,22 +14,22 @@
 | 能力 | 状态 | 证据（一条命令） |
 | --- | --- | --- |
 | MCP Server，10 个工具 | **可跑** | `python mcp-server/server.py`（stdio）／`MCP_TRANSPORT=streamable-http python mcp-server/server.py`（Nexent 远程链接） |
-| 数据资产台账 | **61 张 Asset Card**（文本 21 / 表格 20 / 图文 20） | `data/asset-cards/`，`data/samples/` 三类各 20 份 |
-| 本体 v0.9 | **37 三元组 + 43 锚点**（seed 手写 17 + 跨文档长 20） | `python mcp-server/seed.py --reset` → `python tools/ingest_all.py` |
+| 数据资产台账 | **70 张 Asset Card、264 个文件锚点**（文本 21 / 表格 20 / 图文 20 / PDF 文本 9） | `data/asset-cards/`，`data/samples/` 三类各 20 份 + PDF 12 份 |
+| 本体版本与来源修复 | **v0.9 37 → v1.0 44 → v1.1 40 条有效关系**；修复后数据库 71 个资产含 1 个项目编码映射 | `mcp-server/seed.py --reset` → `tools/ingest_all.py` → `mcp-server/ontology_repair.py`；完整命令见 §4 |
 | 3 个 Skill 包 | **可导入** | `skills/s1-asset-audit`、`s2-ontology-evolve`、`s3-evidence-decision` |
-| 主智能体配置 v0 | **已在 Nexent v2.7.0 实跑** | `agent/prompt.md` + `agent/config.json`；实跑记录 `agent/sessions/real-w1-01.json`（常态）、`real-w1-02.json`（冲突）；接线见 `agent/README.md` |
-| 离线评测 | **20 条，六项指标 100%** | `python eval/run_eval.py`（**不是答辩分**，见 §6） |
+| 主智能体配置 v1 | **已有历史实跑记录；当前版本的平台业务验收待完成** | `agent/prompt.md` + `agent/config.json`；`agent/sessions/real-w3-*.json`；状态与执行记录见 [agent/README.md](agent/README.md) |
+| 离线评测 | **30 条定稿集；证据召回 48%、三跳跨文档 0%（未达标项如实保留）** | `python eval/run_eval.py --dataset eval/dataset/v1.jsonl`（**不是答辩分**，见 §6） |
 | Walking Skeleton | **一条命令通电** | `python skeleton.py` |
-| 本体版本差分 | **可回放**（新增/删除/修改 + 编号漂移对账） | `python -m pytest tests/test_ontology_diff.py -q`（18 条） |
-| 智能体配置自洽 | **6 条测试**（白名单 = 服务端 10 工具、样例符合三行契约） | `python -m pytest tests/test_agent_config.py -q` |
-| PDF 解析 | **页码锚点**（`p{页}.s{节}`） | `python -m pytest tests/test_pdf_parse.py -q`（4 条，缺 PyMuPDF 自动跳过） |
+| 本体版本差分 | **可回放**（新增/删除/修改 + 编号漂移对账） | `python -m pytest tests/test_ontology_diff.py -q` |
+| 智能体配置自洽 | **契约测试通过**（白名单 = 服务端 10 工具、样例符合三行契约） | `python -m pytest tests/test_agent_config.py -q` |
+| PDF 解析 | **页码与段落/表格锚点** | `python -m pytest tests/test_pdf_parser.py -q`（需 PyMuPDF） |
 | 决策链可视化 | **静态页可开**（断链标红，无后端） | 浏览器打开 `web/trace.html`，拖入 `tests/fixtures/trace_v1_broken.json` |
-| 测试总量 | **43 passed**（缺 PyMuPDF 时 1 skipped） | `python -m pytest tests -q` |
-| Nexent 平台本体 | **已拉起 v2.7.0**（13 容器，控制台 :3000） | `docs/env.md` §2.5 四条判定命令 |
-| MCP 远程接入 | 待接（W1） | 三条路径见 §7；接入记录见 `docs/env.md` §2.3 |
+| 测试总量 | **169 passed / 0 skipped**（先准备 seed、ingest、skeleton；Python 3.12 / PyMuPDF 1.26.6） | `python -m pytest tests -o addopts= -q -rs` |
+| Nexent 平台本体 | **历史记录为 v2.7.0 / 13 容器**，当前需现场复核 | `docs/env.md` §2.5 四条判定命令 |
+| MCP 远程接入 | **已有历史接入记录；最新部署可达性需复核** | 三条路径见 §7；接入记录见 `docs/env.md` §2.3；本次离线复审未替代平台探活 |
 
 一条命令自检全部：`python tools/selfcheck.py`。
-验收标准（16 项结构 + 7 项指标，带阈值）：`python tools/acceptance.py --with-eval`，口径见 [冲刺计划 §10](docs/冲刺计划-1130.md)。
+最终验收：`python tools/acceptance.py --stage final --with-eval --no-seed`（先按 §4 建库及修复）。本次 **22 PASS / 3 FAIL / 3 MANUAL**：有效关系 40 < 50、v1 证据召回 0.476 < 0.85、v0 同口径最低指标 0.462 < 0.95；平台三项待现场验证。详细命令和证据见 [2026-12-01 集成复审](docs/handoff/W4-T1-集成复审-2026-12-01.md)。
 
 ---
 
@@ -76,33 +76,40 @@
 └──────────────────────────────────────────────────────────────┘
 ```
 
+上图描述目标架构。当前离线链路使用 SQLite 与文件资产卡；Nexent 知识库和 MinIO 的最新接入需平台验证，`kb_search` 当前仍返回占位结果。
+
 设计取舍（为什么自研 MCP、为什么 SQLite 不用 Neo4j、为什么只有 3 个 Skill）见 [方案 v1.2 §3.2](docs/赛题3-方案-v1.2.md)。
 
 ---
 
-## 4 90 秒跑起来（纯离线，不需要 Docker）
+## 4 离线运行与复测（不需要 Docker）
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -r requirements-dev.txt
 
-# 1) 建种子库（17 三元组 + 15 锚点），再把 61 份样例入台账并长出跨文档本体（37 三元组 + 43 锚点）
+# 1) 仅在隔离环境重建：--reset 会清空目标数据库。全量入库后为 v1.0 / 44 条
 python mcp-server/seed.py --reset
 python tools/ingest_all.py
 
-# 2) 冒烟 + 三套测试
-python -m pytest tests -q                 # 期望：43 passed（未装 PyMuPDF 时 1 skipped）
+# 2) 准备 trace 后跑完整测试，避免因缺种子库/trace 跳过集成测试
+python skeleton.py
+python -m pytest tests -o addopts= -q -rs     # 本次：169 passed / 0 skipped
 
-# 3) 离线评测，出报告到 eval/reports/
-python eval/run_eval.py                   # 期望：六项指标 100%
+# 3) 发布来源修复候选为 v1.1 / 40 条
+python mcp-server/ontology_repair.py
 
-# 4) 一条命令看全链路
-python skeleton.py                        # 期望：OK 5 steps | 科室=消化内科 | 溯源完整率=0.75
+# 4) 分别跑两套离线评测；不把分类准确率当成跨文档证据召回
+python eval/run_eval.py --dataset eval/dataset/v1.jsonl --out tmp/eval-v1
+python eval/run_eval.py --dataset eval/dataset/v0.jsonl --out tmp/eval-v0
 
-# 5) 验收：16 项结构不变量 + 7 项指标阈值（FAIL 非零退出）
-python tools/acceptance.py --with-eval
+# 5) 图路径检查与最终验收当前均返回非零，保留业务缺口
+python tools/t1_check_paths.py --out tmp/path-audit.json
+python tools/acceptance.py --stage final --with-eval --no-seed
 ```
 
-**Windows 两个必踩的坑**（别浪费半天）：
+已有 v1.1 运行库先备份，再执行 `python mcp-server/ontology_repair.py --version v1.2`，保留旧版本；默认命令在已有同名版本时会跳过。PDF 表格切分随依赖版本变化，本次复测用 PyMuPDF 1.26.6；不同版本重建应重新核对锚点。
+
+**Windows 环境设置**：
 
 1. 控制台默认 GBK：任何跑 Python 的命令前加 `set PYTHONIOENCODING=utf-8`（PowerShell：`$env:PYTHONIOENCODING="utf-8"`），否则报告文件正常、终端全乱码。
 2. 系统代理会拦 `127.0.0.1:8090`：联调 HTTP 时显式设 `NO_PROXY=127.0.0.1,localhost`，否则 httpx 报 `502 Bad Gateway`，看着像服务没起。
@@ -121,31 +128,34 @@ python tools/acceptance.py --with-eval
 | `std_align` | R2 | 实体 → ICD-10 映射，返回 exact / fuzzy / none |
 | `trace_write` | R4 | 落决策链，算溯源完整率，出 Markdown 报告 |
 | `skill_export` | R4 | 把一条 trace 的步骤序列导成 SKILL.md 草稿 |
-| `kb_search` | 辅助 | 透传 Nexent 知识库检索（未配 `KB_ENDPOINT` 时返回配置提示） |
+| `kb_search` | 辅助 | 当前为占位实现：未配置时提示配置，已配置时仍返回空结果；平台知识库检索需另行接入验证 |
 | `health` | 辅助 | 版本、库路径、三元组数、当前本体版本 |
 
 约定：所有工具返回 `{"ok": true|false, ...}`；`ok=false` 必须带 `reason` 与 `hint`，不许静默失败。契约见 [docs/mcp-contract.md](docs/mcp-contract.md)。
 
 ---
 
-## 6 评测：20 条离线分不等于答辩分
+## 6 评测：30 条离线分不等于答辩分
 
-`eval/run_eval.py` 跑的是**规则化链路**，题目是我们自己出的，只用于回归与上限参照：
+`eval/run_eval.py` 跑的是**规则化链路**，题目是我们自己出的，只用于回归与上限参照（v1 定稿集 30 条；v0 基线集 20 条）：
 
-| 指标 | 当前 |
-| --- | --- |
-| 科室准确率 | 100% |
-| 检查项准确率（Jaccard） | 100% |
-| 检查项完全一致率 | 100% |
-| 冲突召回 | 100% |
-| 证据召回 | 100% |
-| 溯源完整率 | 100% |
+| 指标 | v1（30 条） | v0（20 条基线） |
+| --- | --- | --- |
+| 科室准确率 | 100% | 100% |
+| 检查项准确率（Jaccard） | 100% | 100% |
+| 检查项完全一致率 | 100% | 100% |
+| 冲突召回 | 100% | 100% |
+| 证据召回 | 0.476（47.6%；21/30 题声明锚点） | 0.462（46.2%；13/20 题声明锚点） |
+| 三跳跨文档 | 0%（11/30 声明 3 跳，同文档三段不计跨文档） | 0%（4/20） |
+| 溯源完整率 | 100% | 100% |
 
-真实分数必须在 Nexent 里用**同一份** `eval/dataset/v0.jsonl` 跑平台评测任务，两套分数对不上就说明智能体层有额外损耗。评测集见 [eval/dataset/README.md](eval/dataset/README.md)。
+> 未达标项如实保留：证据召回受本体锚点覆盖限制，三跳跨文档目前落在同一份文档；不降低阈值、不事后挑锚点凑分。负例与无锚点题不计入证据召回分母。
+
+真实分数必须在 Nexent 里用**同一份**评测集跑平台评测任务，两套分数对不上就说明智能体层有额外损耗。评测集见 [eval/dataset/README.md](eval/dataset/README.md)。
 
 ---
 
-## 7 接进 Nexent（三条路，W2 至少打通一条）
+## 7 接进 Nexent（配置路径与现场验证）
 
 | 路径 | 做法 | 适用 |
 | --- | --- | --- |
@@ -176,7 +186,7 @@ python tools/acceptance.py --with-eval
 ├── mcp-server/        FastMCP 服务：server / store / parsers / seed
 ├── skills/            3 个 Nexent Skill 包（S1 资产 / S2 本体 / S3 取证决策）
 ├── eval/              离线评测、评测集、Code 评估器
-├── data/              61 张 Asset Card + 三类模态样本
+├── data/              70 张 Asset Card + 四类模态样本
 ├── tools/             trace 校验 / 夹具生成 / 模型通道探针 / 样本生成
 ├── tests/             冒烟、stdio 客户端、HTTP 客户端、trace schema
 ├── deploy/            Dockerfile + compose（Nexent 接入）
@@ -191,6 +201,7 @@ python tools/acceptance.py --with-eval
 
 | 想知道什么 | 看哪 |
 | --- | --- |
+| 最新集成数字与未通过项 | [集成复审](docs/handoff/W4-T1-集成复审-2026-12-01.md) |
 | 技术方案（历史快照：六人排期与旧数字口径均已作废，只看技术判断） | [docs/赛题3-方案-v1.2.md](docs/赛题3-方案-v1.2.md) |
 | 工具契约与错误码 | [docs/mcp-contract.md](docs/mcp-contract.md) |
 | 本体 schema | [docs/ontology-schema.md](docs/ontology-schema.md) |
@@ -205,7 +216,7 @@ python tools/acceptance.py --with-eval
 
 ## 11 协作
 
-- **`main` 已开保护**：非管理员直推被拒、必走 PR + **≥1 approve** + CI 三绿（`lint (ruff)` / `test (pytest)` / `pipeline (skeleton + eval)`）；T1 的 admin 阀门是已知例外，见 [git-flow §4.1](docs/git-flow.md)。
+- **`main` 已开保护**：非管理员直推被拒、必走 PR + **≥1 approve** + CI 三绿（`lint (ruff)` / `test (pytest)` / `pipeline (skeleton + eval)`）；当前 `enforce_admins=true`，管理员同样受保护规则约束，历史说明见 [git-flow §4.1](docs/git-flow.md)。
 - 分支：`feat/{模块}-{简述}`、`fix/{模块}-{简述}`、`docs/{简述}`、`chore/{简述}`。
 - 提交：`type(scope): 中文动宾`，scope 见 [docs/rules.md](docs/rules.md)。
 - 合并门槛：CI 三绿 + `tools/acceptance.py` 无 FAIL + 一张 approve（**交接单不进门槛**，周闸门核对证据位时才查）。
