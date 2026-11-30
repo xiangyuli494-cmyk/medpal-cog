@@ -1,0 +1,166 @@
+{
+  "version": "v1.1",
+  "source": "actual store.kg_query on clean rebuild; read-only path audit",
+  "rules": "continuous edges; adjacent assets differ; anchor exists",
+  "cases": [
+    {
+      "case": {
+        "id": "T1-W3-01",
+        "question": "反复上腹隐痛，应该挂哪个科？",
+        "seeds": [
+          "SYM-EPI"
+        ],
+        "hops": 2,
+        "terminal": "DEP-GI"
+      },
+      "ready": true,
+      "candidates": 14,
+      "qualified": 1,
+      "reason": null,
+      "path": {
+        "nodes": [
+          "SYM-EPI",
+          "K27",
+          "DEP-GI"
+        ],
+        "hops": 2,
+        "score": 0.925,
+        "steps": [
+          {
+            "triple_id": "T-906fa660",
+            "edge": "消化性溃疡 -[has_symptom]-> 上腹隐痛",
+            "head_id": "K27",
+            "rel": "has_symptom",
+            "tail_id": "SYM-EPI",
+            "provenance": {
+              "asset_id": "AST-2026-000137",
+              "anchor_id": "AST-2026-000137#s2.p1.c2"
+            }
+          },
+          {
+            "triple_id": "T-ec3ff384",
+            "edge": "消化性溃疡 -[belongs_to_dept]-> 消化内科",
+            "head_id": "K27",
+            "rel": "belongs_to_dept",
+            "tail_id": "DEP-GI",
+            "provenance": {
+              "asset_id": "AST-2026-5c2a0d",
+              "anchor_id": "AST-2026-5c2a0d#s2.p1.c1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "T1-W3-02",
+        "question": "上腹隐痛伴消化性溃疡病史，哪些证据支持幽门螺杆菌检查建议？",
+        "seeds": [
+          "SYM-EPI"
+        ],
+        "hops": 2,
+        "terminal": "EX-HP-BT"
+      },
+      "ready": true,
+      "candidates": 14,
+      "qualified": 1,
+      "reason": null,
+      "path": {
+        "nodes": [
+          "SYM-EPI",
+          "K27",
+          "EX-HP-BT"
+        ],
+        "hops": 2,
+        "score": 0.91,
+        "steps": [
+          {
+            "triple_id": "T-906fa660",
+            "edge": "消化性溃疡 -[has_symptom]-> 上腹隐痛",
+            "head_id": "K27",
+            "rel": "has_symptom",
+            "tail_id": "SYM-EPI",
+            "provenance": {
+              "asset_id": "AST-2026-000137",
+              "anchor_id": "AST-2026-000137#s2.p1.c2"
+            }
+          },
+          {
+            "triple_id": "T-a691e6a0",
+            "edge": "消化性溃疡 -[requires_exam]-> 幽门螺杆菌呼气试验",
+            "head_id": "K27",
+            "rel": "requires_exam",
+            "tail_id": "EX-HP-BT",
+            "provenance": {
+              "asset_id": "AST-2026-5c2a0d",
+              "anchor_id": "AST-2026-5c2a0d#s3.p1.c1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "T1-W3-03",
+        "question": "消化性溃疡患者长期使用布洛芬，胃镜检查和用药风险分别依据哪些文档？",
+        "seeds": [
+          "DRUG-IBU"
+        ],
+        "hops": 2,
+        "terminal": "EX-GASTRO"
+      },
+      "ready": true,
+      "candidates": 11,
+      "qualified": 1,
+      "reason": null,
+      "path": {
+        "nodes": [
+          "DRUG-IBU",
+          "K27",
+          "EX-GASTRO"
+        ],
+        "hops": 2,
+        "score": 0.915,
+        "steps": [
+          {
+            "triple_id": "T-9faec7df",
+            "edge": "布洛芬 -[contraindicated_for]-> 消化性溃疡",
+            "head_id": "DRUG-IBU",
+            "rel": "contraindicated_for",
+            "tail_id": "K27",
+            "provenance": {
+              "asset_id": "AST-2026-000137",
+              "anchor_id": "AST-2026-000137#s4.p1.c2"
+            }
+          },
+          {
+            "triple_id": "T-40a1a815",
+            "edge": "消化性溃疡 -[requires_exam]-> 胃镜",
+            "head_id": "K27",
+            "rel": "requires_exam",
+            "tail_id": "EX-GASTRO",
+            "provenance": {
+              "asset_id": "AST-2026-5c2a0d",
+              "anchor_id": "AST-2026-5c2a0d#s3.p1.c1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "T1-W3-04",
+        "question": "上腹部痛，经症状归一与本体路径，哪些证据支持胃镜检查建议？",
+        "seeds": [
+          "R10.1"
+        ],
+        "hops": 3,
+        "terminal": "EX-GASTRO"
+      },
+      "ready": false,
+      "candidates": 17,
+      "qualified": 0,
+      "reason": "no_path_meeting_business_endpoints_and_cross_doc"
+    }
+  ]
+}

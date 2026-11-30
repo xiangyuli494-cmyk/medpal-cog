@@ -1,0 +1,692 @@
+{
+  "source": "read-only source audit; every active triple checked against its anchor text",
+  "version": "v1.1",
+  "active": 40,
+  "counts": {
+    "supported": 18,
+    "standard_only": 2,
+    "derived": 20
+  },
+  "items": [
+    {
+      "triple_id": "T-1eb17fdc",
+      "head": "2型糖尿病(E11)",
+      "rel": "aligned_to_standard",
+      "tail": "ICD-10 E11(ICD10-E11)",
+      "asset_id": "AST-2026-e7792c",
+      "anchor_id": "AST-2026-e7792c#s2.p1.c1",
+      "anchor_text": "主诉与检查支持 2型糖尿病（ICD-10 E11），就诊科室 内分泌科",
+      "asset_title": "2型糖尿病临床路径摘要（合成样例 2）",
+      "verdict": "supported",
+      "reason": "anchor_mentions_disease_or_code"
+    },
+    {
+      "triple_id": "T-b51c1bd7",
+      "head": "高血压病(I10)",
+      "rel": "aligned_to_standard",
+      "tail": "ICD-10 I10(ICD10-I10)",
+      "asset_id": "AST-2026-833a2d",
+      "anchor_id": "AST-2026-833a2d#s2.p1.c1",
+      "anchor_text": "主诉与检查支持 高血压病（ICD-10 I10），就诊科室 心血管内科",
+      "asset_title": "高血压病临床路径摘要（合成样例 1）",
+      "verdict": "supported",
+      "reason": "anchor_mentions_disease_or_code"
+    },
+    {
+      "triple_id": "T-298ef76b",
+      "head": "肺炎(J18)",
+      "rel": "aligned_to_standard",
+      "tail": "ICD-10 J18(ICD10-J18)",
+      "asset_id": "AST-2026-118938",
+      "anchor_id": "AST-2026-118938#s2.p1.c1",
+      "anchor_text": "主诉与检查支持 肺炎（ICD-10 J18），就诊科室 呼吸内科",
+      "asset_title": "肺炎临床路径摘要（合成样例 3）",
+      "verdict": "supported",
+      "reason": "anchor_mentions_disease_or_code"
+    },
+    {
+      "triple_id": "T-c8ca9f4c",
+      "head": "胃食管反流病(K21)",
+      "rel": "aligned_to_standard",
+      "tail": "ICD-10 K21(ICD10-K21)",
+      "asset_id": "AST-LOCAL-ICD-MAPPING",
+      "anchor_id": "AST-LOCAL-ICD-MAPPING#K21",
+      "anchor_text": "项目别名表映射：胃食管反流病 → ICD-10 K21；仅作实体编码归一，非临床事实证据。",
+      "asset_title": "项目ICD-10别名映射表（非临床资料）",
+      "verdict": "standard_only",
+      "reason": "project_alias_mapping_not_clinical_evidence"
+    },
+    {
+      "triple_id": "T-4b91d054",
+      "head": "消化性溃疡(K27)",
+      "rel": "aligned_to_standard",
+      "tail": "ICD-10 K27(ICD10-K27)",
+      "asset_id": "AST-2026-5c2a0d",
+      "anchor_id": "AST-2026-5c2a0d#s2.p1.c1",
+      "anchor_text": "主诉与检查支持 消化性溃疡（ICD-10 K27），就诊科室 消化内科",
+      "asset_title": "消化性溃疡临床路径摘要（合成样例 5）",
+      "verdict": "supported",
+      "reason": "anchor_mentions_disease_or_code"
+    },
+    {
+      "triple_id": "T-7778da48",
+      "head": "胃炎(K29)",
+      "rel": "aligned_to_standard",
+      "tail": "ICD-10 K29(ICD10-K29)",
+      "asset_id": "AST-LOCAL-ICD-MAPPING",
+      "anchor_id": "AST-LOCAL-ICD-MAPPING#K29",
+      "anchor_text": "项目别名表映射：胃炎 → ICD-10 K29；仅作实体编码归一，非临床事实证据。",
+      "asset_title": "项目ICD-10别名映射表（非临床资料）",
+      "verdict": "standard_only",
+      "reason": "project_alias_mapping_not_clinical_evidence"
+    },
+    {
+      "triple_id": "T-92eeff53",
+      "head": "肾结石(N20)",
+      "rel": "aligned_to_standard",
+      "tail": "ICD-10 N20(ICD10-N20)",
+      "asset_id": "AST-2026-e5300e",
+      "anchor_id": "AST-2026-e5300e#s2.p1.c1",
+      "anchor_text": "主诉与检查支持 肾结石（ICD-10 N20），就诊科室 泌尿外科",
+      "asset_title": "肾结石临床路径摘要（合成样例 4）",
+      "verdict": "supported",
+      "reason": "anchor_mentions_disease_or_code"
+    },
+    {
+      "triple_id": "T-e167c2a3",
+      "head": "2型糖尿病(E11)",
+      "rel": "belongs_to_dept",
+      "tail": "内分泌科(DEP-ENDO)",
+      "asset_id": "AST-2026-e7792c",
+      "anchor_id": "AST-2026-e7792c#s2.p1.c1",
+      "anchor_text": "主诉与检查支持 2型糖尿病（ICD-10 E11），就诊科室 内分泌科",
+      "asset_title": "2型糖尿病临床路径摘要（合成样例 2）",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-346b298f",
+      "head": "高血压病(I10)",
+      "rel": "belongs_to_dept",
+      "tail": "心血管内科(DEP-CARD)",
+      "asset_id": "AST-2026-833a2d",
+      "anchor_id": "AST-2026-833a2d#s2.p1.c1",
+      "anchor_text": "主诉与检查支持 高血压病（ICD-10 I10），就诊科室 心血管内科",
+      "asset_title": "高血压病临床路径摘要（合成样例 1）",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-21c86a61",
+      "head": "肺炎(J18)",
+      "rel": "belongs_to_dept",
+      "tail": "呼吸内科(DEP-RESP)",
+      "asset_id": "AST-2026-118938",
+      "anchor_id": "AST-2026-118938#s2.p1.c1",
+      "anchor_text": "主诉与检查支持 肺炎（ICD-10 J18），就诊科室 呼吸内科",
+      "asset_title": "肺炎临床路径摘要（合成样例 3）",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-ec3ff384",
+      "head": "消化性溃疡(K27)",
+      "rel": "belongs_to_dept",
+      "tail": "消化内科(DEP-GI)",
+      "asset_id": "AST-2026-5c2a0d",
+      "anchor_id": "AST-2026-5c2a0d#s2.p1.c1",
+      "anchor_text": "主诉与检查支持 消化性溃疡（ICD-10 K27），就诊科室 消化内科",
+      "asset_title": "消化性溃疡临床路径摘要（合成样例 5）",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-0b6face2",
+      "head": "肾结石(N20)",
+      "rel": "belongs_to_dept",
+      "tail": "泌尿外科(DEP-URO)",
+      "asset_id": "AST-2026-e5300e",
+      "anchor_id": "AST-2026-e5300e#s2.p1.c1",
+      "anchor_text": "主诉与检查支持 肾结石（ICD-10 N20），就诊科室 泌尿外科",
+      "asset_title": "肾结石临床路径摘要（合成样例 4）",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-676e9d18",
+      "head": "上腹隐痛(SYM-EPI)",
+      "rel": "belongs_to_dept",
+      "tail": "消化内科(DEP-GI)",
+      "asset_id": "AST-2026-7e430e",
+      "anchor_id": "AST-2026-7e430e#p1.pre",
+      "anchor_text": "这是就诊指南前言：患者出现上腹隐痛、反酸烧心症状，建议及时就诊。",
+      "asset_title": "test_guide_01 01",
+      "verdict": "derived",
+      "reason": "guide_heading_dept + body_symptom",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-7e430e#p1.h1",
+          "role": "department"
+        },
+        {
+          "anchor_id": "AST-2026-7e430e#p1.pre",
+          "role": "symptom"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-e7aee14e",
+      "head": "烧心(SYM-HEART)",
+      "rel": "belongs_to_dept",
+      "tail": "消化内科(DEP-GI)",
+      "asset_id": "AST-2026-7e430e",
+      "anchor_id": "AST-2026-7e430e#p1.pre",
+      "anchor_text": "这是就诊指南前言：患者出现上腹隐痛、反酸烧心症状，建议及时就诊。",
+      "asset_title": "test_guide_01 01",
+      "verdict": "derived",
+      "reason": "guide_heading_dept + body_symptom",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-7e430e#p1.h1",
+          "role": "department"
+        },
+        {
+          "anchor_id": "AST-2026-7e430e#p1.pre",
+          "role": "symptom"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-9faec7df",
+      "head": "布洛芬(DRUG-IBU)",
+      "rel": "contraindicated_for",
+      "tail": "消化性溃疡(K27)",
+      "asset_id": "AST-2026-000137",
+      "anchor_id": "AST-2026-000137#s4.p1.c2",
+      "anchor_text": "消化性溃疡患者禁用布洛芬等 NSAIDs 药物",
+      "asset_title": "消化性溃疡临床路径（2023 版）摘要",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-b68fd39b",
+      "head": "消化性溃疡(K27)",
+      "rel": "has_symptom",
+      "tail": "上腹部痛(R10.1)",
+      "asset_id": "AST-2026-036164",
+      "anchor_id": "AST-2026-036164#p1.s2.p1",
+      "anchor_text": "上腹部疼痛是本病的主要症状。多位于上腹部，也可出现在左上腹部或胸骨、剑突后。常呈隐痛、钝",
+      "asset_title": "pdf_01_normal_text 01",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-036164#p1.pre",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-036164#p1.s2.p1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-906fa660",
+      "head": "消化性溃疡(K27)",
+      "rel": "has_symptom",
+      "tail": "上腹隐痛(SYM-EPI)",
+      "asset_id": "AST-2026-000137",
+      "anchor_id": "AST-2026-000137#s2.p1.c2",
+      "anchor_text": "上腹隐痛常于夜间加重，进食后可暂时缓解",
+      "asset_title": "消化性溃疡临床路径（2023 版）摘要",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-000137#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-000137#s2.p1.c2",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-e4c63eb9",
+      "head": "2型糖尿病(E11)",
+      "rel": "requires_exam",
+      "tail": "空腹血糖(EX-FPG)",
+      "asset_id": "AST-2026-e7792c",
+      "anchor_id": "AST-2026-e7792c#s3.p1.c1",
+      "anchor_text": "空腹血糖、糖化血红蛋白、眼底检查",
+      "asset_title": "2型糖尿病临床路径摘要（合成样例 2）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-e7792c#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-e7792c#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-e5f4682a",
+      "head": "2型糖尿病(E11)",
+      "rel": "requires_exam",
+      "tail": "眼底检查(EX-FUNDUS)",
+      "asset_id": "AST-2026-e7792c",
+      "anchor_id": "AST-2026-e7792c#s3.p1.c1",
+      "anchor_text": "空腹血糖、糖化血红蛋白、眼底检查",
+      "asset_title": "2型糖尿病临床路径摘要（合成样例 2）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-e7792c#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-e7792c#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-a19cd829",
+      "head": "2型糖尿病(E11)",
+      "rel": "requires_exam",
+      "tail": "糖化血红蛋白(EX-HBA1C)",
+      "asset_id": "AST-2026-e7792c",
+      "anchor_id": "AST-2026-e7792c#s3.p1.c1",
+      "anchor_text": "空腹血糖、糖化血红蛋白、眼底检查",
+      "asset_title": "2型糖尿病临床路径摘要（合成样例 2）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-e7792c#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-e7792c#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-4de47335",
+      "head": "高血压病(I10)",
+      "rel": "requires_exam",
+      "tail": "血压监测(EX-BP-MON)",
+      "asset_id": "AST-2026-833a2d",
+      "anchor_id": "AST-2026-833a2d#s3.p1.c1",
+      "anchor_text": "血压监测、心电图、肾功能",
+      "asset_title": "高血压病临床路径摘要（合成样例 1）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-833a2d#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-833a2d#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-6e289e61",
+      "head": "高血压病(I10)",
+      "rel": "requires_exam",
+      "tail": "心电图(EX-ECG)",
+      "asset_id": "AST-2026-833a2d",
+      "anchor_id": "AST-2026-833a2d#s3.p1.c1",
+      "anchor_text": "血压监测、心电图、肾功能",
+      "asset_title": "高血压病临床路径摘要（合成样例 1）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-833a2d#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-833a2d#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-4bb3829e",
+      "head": "高血压病(I10)",
+      "rel": "requires_exam",
+      "tail": "肾功能(EX-RENAL)",
+      "asset_id": "AST-2026-833a2d",
+      "anchor_id": "AST-2026-833a2d#s3.p1.c1",
+      "anchor_text": "血压监测、心电图、肾功能",
+      "asset_title": "高血压病临床路径摘要（合成样例 1）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-833a2d#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-833a2d#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-f844f1ad",
+      "head": "肺炎(J18)",
+      "rel": "requires_exam",
+      "tail": "血常规(EX-CBC)",
+      "asset_id": "AST-2026-118938",
+      "anchor_id": "AST-2026-118938#s3.p1.c1",
+      "anchor_text": "胸片、血常规、C反应蛋白",
+      "asset_title": "肺炎临床路径摘要（合成样例 3）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-118938#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-118938#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-7cfff7b2",
+      "head": "肺炎(J18)",
+      "rel": "requires_exam",
+      "tail": "C反应蛋白(EX-CRP)",
+      "asset_id": "AST-2026-118938",
+      "anchor_id": "AST-2026-118938#s3.p1.c1",
+      "anchor_text": "胸片、血常规、C反应蛋白",
+      "asset_title": "肺炎临床路径摘要（合成样例 3）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-118938#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-118938#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-d9fd7830",
+      "head": "肺炎(J18)",
+      "rel": "requires_exam",
+      "tail": "胸片(EX-CXR)",
+      "asset_id": "AST-2026-118938",
+      "anchor_id": "AST-2026-118938#s3.p1.c1",
+      "anchor_text": "胸片、血常规、C反应蛋白",
+      "asset_title": "肺炎临床路径摘要（合成样例 3）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-118938#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-118938#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-30b138bf",
+      "head": "胃食管反流病(K21)",
+      "rel": "requires_exam",
+      "tail": "24小时pH监测(EX-6d54d5)",
+      "asset_id": "AST-2026-17b719",
+      "anchor_id": "AST-2026-17b719#p1.t1.r5",
+      "anchor_text": "胃食管反流病 | 胃镜 | 24小时pH监测 | 无",
+      "asset_title": "pdf_02_table 02",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-f1d94964",
+      "head": "胃食管反流病(K21)",
+      "rel": "requires_exam",
+      "tail": "胃镜(EX-GASTRO)",
+      "asset_id": "AST-2026-17b719",
+      "anchor_id": "AST-2026-17b719#p1.t1.r5",
+      "anchor_text": "胃食管反流病 | 胃镜 | 24小时pH监测 | 无",
+      "asset_title": "pdf_02_table 02",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-2efdbc76",
+      "head": "消化性溃疡(K27)",
+      "rel": "requires_exam",
+      "tail": "幽门螺杆菌检测(EX-36cc73)",
+      "asset_id": "AST-2026-5c2a0d",
+      "anchor_id": "AST-2026-5c2a0d#s3.p1.c1",
+      "anchor_text": "胃镜、幽门螺杆菌检测、血常规",
+      "asset_title": "消化性溃疡临床路径摘要（合成样例 5）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-5c2a0d#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-5c2a0d#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-ccc86a97",
+      "head": "消化性溃疡(K27)",
+      "rel": "requires_exam",
+      "tail": "血常规(EX-CBC)",
+      "asset_id": "AST-2026-5c2a0d",
+      "anchor_id": "AST-2026-5c2a0d#s3.p1.c1",
+      "anchor_text": "胃镜、幽门螺杆菌检测、血常规",
+      "asset_title": "消化性溃疡临床路径摘要（合成样例 5）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-5c2a0d#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-5c2a0d#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-40a1a815",
+      "head": "消化性溃疡(K27)",
+      "rel": "requires_exam",
+      "tail": "胃镜(EX-GASTRO)",
+      "asset_id": "AST-2026-5c2a0d",
+      "anchor_id": "AST-2026-5c2a0d#s3.p1.c1",
+      "anchor_text": "胃镜、幽门螺杆菌检测、血常规",
+      "asset_title": "消化性溃疡临床路径摘要（合成样例 5）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-5c2a0d#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-5c2a0d#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-a691e6a0",
+      "head": "消化性溃疡(K27)",
+      "rel": "requires_exam",
+      "tail": "幽门螺杆菌呼气试验(EX-HP-BT)",
+      "asset_id": "AST-2026-000137",
+      "anchor_id": "AST-2026-000137#s3.p1.c1",
+      "anchor_text": "消化性溃疡患者需要做幽门螺杆菌呼气试验，阳性者行根除治疗",
+      "asset_title": "消化性溃疡临床路径（2023 版）摘要",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-ae07a37f",
+      "head": "消化性溃疡(K27)",
+      "rel": "requires_exam",
+      "tail": "病理检查(EX-PATH)",
+      "asset_id": "AST-2026-000137",
+      "anchor_id": "AST-2026-000137#s2.p1.c3",
+      "anchor_text": "确诊依赖胃镜检查与病理",
+      "asset_title": "消化性溃疡临床路径（2023 版）摘要",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-000137#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-000137#s2.p1.c3",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-09cb295c",
+      "head": "消化性溃疡(K27)",
+      "rel": "requires_exam",
+      "tail": "上消化道造影(EX-f5ed36)",
+      "asset_id": "AST-2026-17b719",
+      "anchor_id": "AST-2026-17b719#p1.t1.r2",
+      "anchor_text": "消化性溃疡 | 胃镜 | 上消化道造影 | 无",
+      "asset_title": "pdf_02_table 02",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-d1cb29e8",
+      "head": "胃炎(K29)",
+      "rel": "requires_exam",
+      "tail": "胃功能四项(EX-408e8d)",
+      "asset_id": "AST-2026-17b719",
+      "anchor_id": "AST-2026-17b719#p1.t1.r4",
+      "anchor_text": "胃炎 | 胃镜 | 胃功能四项 | 无",
+      "asset_title": "pdf_02_table 02",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-6ec5bea1",
+      "head": "胃炎(K29)",
+      "rel": "requires_exam",
+      "tail": "胃镜(EX-GASTRO)",
+      "asset_id": "AST-2026-17b719",
+      "anchor_id": "AST-2026-17b719#p1.t1.r4",
+      "anchor_text": "胃炎 | 胃镜 | 胃功能四项 | 无",
+      "asset_title": "pdf_02_table 02",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    },
+    {
+      "triple_id": "T-b426b46e",
+      "head": "肾结石(N20)",
+      "rel": "requires_exam",
+      "tail": "肾功能(EX-RENAL)",
+      "asset_id": "AST-2026-e5300e",
+      "anchor_id": "AST-2026-e5300e#s3.p1.c1",
+      "anchor_text": "泌尿系超声、尿常规、肾功能",
+      "asset_title": "肾结石临床路径摘要（合成样例 4）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-e5300e#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-e5300e#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-7903e753",
+      "head": "肾结石(N20)",
+      "rel": "requires_exam",
+      "tail": "尿常规(EX-URINE)",
+      "asset_id": "AST-2026-e5300e",
+      "anchor_id": "AST-2026-e5300e#s3.p1.c1",
+      "anchor_text": "泌尿系超声、尿常规、肾功能",
+      "asset_title": "肾结石临床路径摘要（合成样例 4）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-e5300e#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-e5300e#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-6463ef2d",
+      "head": "肾结石(N20)",
+      "rel": "requires_exam",
+      "tail": "泌尿系超声(EX-US-KUB)",
+      "asset_id": "AST-2026-e5300e",
+      "anchor_id": "AST-2026-e5300e#s3.p1.c1",
+      "anchor_text": "泌尿系超声、尿常规、肾功能",
+      "asset_title": "肾结石临床路径摘要（合成样例 4）",
+      "verdict": "derived",
+      "reason": "context_heading + evidence_anchor",
+      "derivation_anchors": [
+        {
+          "anchor_id": "AST-2026-e5300e#s1.h",
+          "role": "disease_context"
+        },
+        {
+          "anchor_id": "AST-2026-e5300e#s3.p1.c1",
+          "role": "evidence"
+        }
+      ]
+    },
+    {
+      "triple_id": "T-d23ca899",
+      "head": "消化性溃疡(K27)",
+      "rel": "treated_by",
+      "tail": "质子泵抑制剂(DRUG-bbf86a)",
+      "asset_id": "AST-2026-6b56ca",
+      "anchor_id": "AST-2026-6b56ca#p1.s1.p1",
+      "anchor_text": "质子泵抑制剂是治疗消化性溃疡的首选药物，疗程通常为4-8周。",
+      "asset_title": "pdf_03_number_title 03",
+      "verdict": "supported",
+      "reason": "anchor_contains_head_and_tail"
+    }
+  ]
+}

@@ -101,7 +101,7 @@ def build_asset(conn) -> list[dict]:
         "source": {
             "type": "public_standard",
             "publisher": "国家卫生健康委",
-            "path": str(SAMPLE_PATH),
+            "path": store.repo_relative(SAMPLE_PATH),
         },
         "version": {"value": "2023", "captured_at": store.now(), "supersedes": None},
         "sensitivity": "public",
@@ -119,12 +119,45 @@ def build_asset(conn) -> list[dict]:
     return doc.anchors
 
 
-def pick_anchor(anchors: list[dict], hint: str) -> dict:
-    if hint:
-        for a in anchors:
-            if hint in a.get("text", ""):
-                return a
-    return anchors[0]
+# v0.9 是冻结基线：下面 5 条在样例文档里没有可匹配的 hint，历史上是靠
+# `anchors[0]` 兜底绑定的。为了让基线可复现，这里把当时的锚点显式列出，
+# 并标记为 legacy——它们**没有原文支持**，v1.1 起由 repair diff 废弃或换源。
+LEGACY_ANCHORS = {
+    ("K21", "has_symptom", "SYM-HEART"): "s1.h",
+    ("K21", "belongs_to_dept", "DEP-GI"): "s1.h",
+    ("K21", "aligned_to_standard", "ICD10-K21"): "s1.h",
+    ("K29", "aligned_to_standard", "ICD10-K29"): "s1.h",
+    ("K27", "aligned_to_standard", "ICD10-K27"): "s1.h",
+}
+
+# 同一入口（只按 hint 找锚点、不校验头实体）产生的其他历史绑定。它们能被
+# hint 命中，但命中的句子不在讲这个 head；v0.9 里保留以维持基线，v1.1 换源或废弃。
+LEGACY_UNSUPPORTED = {
+    ("R10.1", "has_symptom", "SYM-EPI"): "hint 命中的句子在 K27 路径里，未讲上腹部痛",
+    ("SYM-EPI", "diagnosed_by", "K27"): "「确诊依赖胃镜」讲的是 K27 的检查，不是症状诊断",
+    ("SYM-EPI", "belongs_to_dept", "DEP-GI"): "「上腹隐痛」句里没有科室",
+    ("K27", "belongs_to_dept", "DEP-GI"): "标题只有病名，科室在 pathway_05 / 门诊表里",
+    ("K29", "has_symptom", "SYM-EPI"): "「上腹隐痛」句讲的是 K27，未提胃炎",
+    ("K29", "requires_exam", "EX-GASTRO"): "K27 文档里的胃镜句，未提胃炎；表里有胃炎行",
+    ("K29", "requires_exam", "EX-HP-BT"): "K27 文档里的呼气试验句，未提胃炎",
+    ("K29", "belongs_to_dept", "DEP-GI"): "标题只有病名，未提胃炎或科室",
+    ("K21", "requires_exam", "EX-GASTRO"): "K27 文档里的胃镜句，未提胃食管反流；表里有该行",
+}
+
+
+def pick_anchor(anchors: list[dict], hint: str) -> dict | None:
+    """按 hint 在原文里找锚点；找不到返回 None，**绝不退回第一个锚点**。
+
+    评审 #31 [P1]：旧实现无匹配时 `return anchors[0]`，会把文档标题绑成关系
+    依据，产生「anchor_id 存在但原文不支持」的假象。新关系必须命中 hint；
+    冻结基线里的历史兜底绑定在 LEGACY_ANCHORS 里显式列出，仅用于复现 v0.9。
+    """
+    if not hint:
+        return None
+    for a in anchors:
+        if hint in a.get("text", ""):
+            return a
+    return None
 
 
 def main(reset: bool = False) -> None:
@@ -143,8 +176,18 @@ def main(reset: bool = False) -> None:
     anchors = build_asset(conn)
 
     n = 0
+    skipped = []
     for head, rel, tail, conf, hint in TRIPLES:
-        a = pick_anchor(anchors, hint)
+        key = (head["id"], rel, tail["id"])
+        if key in LEGACY_ANCHORS:
+            suffix = LEGACY_ANCHORS[key]
+            a = next((x for x in anchors if x["anchor_id"].endswith("#" + suffix)), None)
+        else:
+            a = pick_anchor(anchors, hint)
+        if a is None:
+            # 不再悄悄借第一个锚点：无原文支持的关系宁可不入图，并显式报出来。
+            skipped.append(f"{head['label']} -[{rel}]-> {tail['label']}")
+            continue
         if store.add_triple(
             conn,
             {
@@ -164,6 +207,14 @@ def main(reset: bool = False) -> None:
     snap = store.snapshot(conn, "v0.9", "seed from opencmkg subset")
     print("seeded triples:", n, "aliases:", len(ALIASES), "anchors:", len(anchors))
     print("snapshot:", snap["version"], snap["triple_count"], snap["manifest_hash"])
+    if skipped:
+        print("skipped (原文无匹配，未入图):", len(skipped))
+        for s in skipped:
+            print("  ", s)
+    if LEGACY_UNSUPPORTED:
+        print("legacy unsupported (v0.9 保留，v1.1 换源/废弃):", len(LEGACY_UNSUPPORTED))
+        for (h, r, t), why in LEGACY_UNSUPPORTED.items():
+            print(f"   {h} -[{r}]-> {t}: {why}")
     for a in anchors:
         print("  ", a["anchor_id"], "|", a["kind"], "|", a["text"][:48])
     conn.close()

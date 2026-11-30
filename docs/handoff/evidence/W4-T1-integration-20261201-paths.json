@@ -1,0 +1,167 @@
+{
+  "source": "read-only graph audit; not Nexent session evidence",
+  "version": "v1.1",
+  "ready": false,
+  "results": [
+    {
+      "case": {
+        "id": "T1-W3-01",
+        "question": "反复上腹隐痛，应该挂哪个科？",
+        "seeds": [
+          "SYM-EPI"
+        ],
+        "hops": 2,
+        "terminal": "DEP-GI"
+      },
+      "graph_ready": true,
+      "paths": [
+        {
+          "nodes": [
+            "SYM-EPI",
+            "K27",
+            "DEP-GI"
+          ],
+          "hops": 2,
+          "steps": [
+            {
+              "triple_id": "T-906fa660",
+              "edge": "消化性溃疡 -[has_symptom]-> 上腹隐痛",
+              "rel": "has_symptom",
+              "head_id": "K27",
+              "head_label": "消化性溃疡",
+              "head_type": "Disease",
+              "tail_id": "SYM-EPI",
+              "tail_label": "上腹隐痛",
+              "tail_type": "Symptom",
+              "provenance": {
+                "asset_id": "AST-2026-000137",
+                "anchor_id": "AST-2026-000137#s2.p1.c2"
+              },
+              "confidence": 0.9
+            },
+            {
+              "triple_id": "T-ec3ff384",
+              "edge": "消化性溃疡 -[belongs_to_dept]-> 消化内科",
+              "rel": "belongs_to_dept",
+              "head_id": "K27",
+              "head_label": "消化性溃疡",
+              "head_type": "Disease",
+              "tail_id": "DEP-GI",
+              "tail_label": "消化内科",
+              "tail_type": "Department",
+              "provenance": {
+                "asset_id": "AST-2026-5c2a0d",
+                "anchor_id": "AST-2026-5c2a0d#s2.p1.c1"
+              },
+              "confidence": 0.95
+            }
+          ],
+          "provenance": [
+            {
+              "asset_id": "AST-2026-000137",
+              "anchor_id": "AST-2026-000137#s2.p1.c2"
+            },
+            {
+              "asset_id": "AST-2026-5c2a0d",
+              "anchor_id": "AST-2026-5c2a0d#s2.p1.c1"
+            }
+          ],
+          "score": 0.925
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "T1-W3-02",
+        "question": "上腹隐痛伴消化性溃疡病史，哪些证据支持幽门螺杆菌检查建议？",
+        "seeds": [
+          "SYM-EPI"
+        ],
+        "hops": 2,
+        "terminal": "EX-HP-BT"
+      },
+      "graph_ready": false,
+      "paths": []
+    },
+    {
+      "case": {
+        "id": "T1-W3-03",
+        "question": "消化性溃疡患者长期使用布洛芬，胃镜检查和用药风险分别依据哪些文档？",
+        "seeds": [
+          "DRUG-IBU"
+        ],
+        "hops": 2,
+        "terminal": "EX-GASTRO"
+      },
+      "graph_ready": true,
+      "paths": [
+        {
+          "nodes": [
+            "DRUG-IBU",
+            "K27",
+            "EX-GASTRO"
+          ],
+          "hops": 2,
+          "steps": [
+            {
+              "triple_id": "T-9faec7df",
+              "edge": "布洛芬 -[contraindicated_for]-> 消化性溃疡",
+              "rel": "contraindicated_for",
+              "head_id": "DRUG-IBU",
+              "head_label": "布洛芬",
+              "head_type": "Drug",
+              "tail_id": "K27",
+              "tail_label": "消化性溃疡",
+              "tail_type": "Disease",
+              "provenance": {
+                "asset_id": "AST-2026-000137",
+                "anchor_id": "AST-2026-000137#s4.p1.c2"
+              },
+              "confidence": 0.88
+            },
+            {
+              "triple_id": "T-40a1a815",
+              "edge": "消化性溃疡 -[requires_exam]-> 胃镜",
+              "rel": "requires_exam",
+              "head_id": "K27",
+              "head_label": "消化性溃疡",
+              "head_type": "Disease",
+              "tail_id": "EX-GASTRO",
+              "tail_label": "胃镜",
+              "tail_type": "Exam",
+              "provenance": {
+                "asset_id": "AST-2026-5c2a0d",
+                "anchor_id": "AST-2026-5c2a0d#s3.p1.c1"
+              },
+              "confidence": 0.95
+            }
+          ],
+          "provenance": [
+            {
+              "asset_id": "AST-2026-000137",
+              "anchor_id": "AST-2026-000137#s4.p1.c2"
+            },
+            {
+              "asset_id": "AST-2026-5c2a0d",
+              "anchor_id": "AST-2026-5c2a0d#s3.p1.c1"
+            }
+          ],
+          "score": 0.915
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "T1-W3-04",
+        "question": "上腹部痛，经症状归一与本体路径，哪些证据支持胃镜检查建议？",
+        "seeds": [
+          "R10.1"
+        ],
+        "hops": 3,
+        "terminal": "EX-GASTRO"
+      },
+      "graph_ready": false,
+      "paths": []
+    }
+  ]
+}
