@@ -38,10 +38,10 @@ git grep -nE "api[_-]?key|secret|password|1[3-9][0-9]{9}" -- .
 
 | 项 | 判定口径（§10.6） | 复现命令 / 证据位 | 当前状态 | 责任人 |
 | --- | --- | --- | --- | --- |
-| R1 多模态资产 | 卡 ≥61；三类样本各 ≥20；卡字段无缺（asset_id/title/modality/anchors/entities） | `acceptance.py` A-05/A-06；`web/ledger.html`；`data/asset-cards/` | 🟡 入库 70 行；封版前在干净库复跑回填卡数/锚点数 | T3 |
-| R2 本体与对齐 | 三元组 ≥50；锚点覆盖 100%；ICD-10 对齐率 ≥90%；版本号单调；每次 commit 有 changelog | `acceptance.py` A-07/A-08/A-09；`kg_query` 抽检；`version` 表 | ❌ main 37 条 / #31 分支 44 条，未达 50；A-07 口径待 T1 拍（降 40 同步 R-05 或继续补数据） | T2 / T1 |
-| R3 MCP + Skills | 10 工具 + 3 Skill 包；契约校验过；Nexent 内可调用 | A-11/A-12；`tools/validate_trace.py`；M-2 远程可达、M-3 控制台 10 工具 | 🟡 10 工具/3 Skill 在仓、CI 契约校验绿；Nexent 实连截图待 T1 云端回传 | T1 / T3 |
-| R4 多跳与溯源 | 三跳可跑；溯源完整率 ≥0.85；trace_id 可回放；skill_export 出模板 | `eval/reports/*.md`；`web/trace.html` 回放；`skill_export` 导出件 | 🟡 B-06 溯源 1.000；三跳跨文档 0%（路径同文档）；模板导出件待 T1-2 产物落仓 | T1 / T2 |
+| R1 多模态资产 | 卡 ≥61；三类样本各 ≥20；卡字段无缺（asset_id/title/modality/anchors/entities） | `acceptance.py` A-05/A-06；`web/ledger.html`；`data/asset-cards/` | ✅ HEAD 实测 70 卡 / 264 锚点（text21 / table20 / image_report20 / pdf_text9）；封版前在干净库复跑回填复核 | T3 |
+| R2 本体与对齐 | 三元组 ≥50；锚点覆盖 100%；ICD-10 对齐率 ≥90%；版本号单调；每次 commit 有 changelog | `acceptance.py` A-07/A-08/A-09；`kg_query` 抽检；`version` 表 | ❌ 本体快照 v0.9=37 / v1.0=44 / v1.1=40，A-07 仍 40<50；口径待 T1 拍（降阈值同步 R-05 或继续补数据），T3 不自行改阈值/挑金标准 | T2 / T1 |
+| R3 MCP + Skills | 10 工具 + 3 Skill 包；契约校验过；Nexent 内可调用 | A-11/A-12；`tools/validate_trace.py`；M-2 远程可达、M-3 控制台 10 工具 | 🟡 10 工具 / 3 Skill 在仓、CI 契约校验绿；Nexent 实连截图待 T1 云端回传 | T1 / T3 |
+| R4 多跳与溯源 | 三跳可跑；溯源完整率 ≥0.85；trace_id 可回放；skill_export 出模板 | `eval/reports/*.md`；`web/trace.html` 回放；`skill_export` 导出件 | 🟡 B-06 溯源 1.000；三跳跨文档 0%（三段落在同一份文档）；模板导出件待 T1-2 产物落仓 | T1 / T2 |
 | R5 Nexent 可运行 | 现场提问 → 科室 → 检查 → 证据链，连跑 3 次不炸 | 录屏 + 会话 json（`agent/sessions/`） | ❌ 待 T1 在 Nexent 实跑 3 遍并回传会话记录；本机无 daemon 无法代跑 | T1 |
 
 ## 2 材料项（§10.6「材料」行）
@@ -49,8 +49,8 @@ git grep -nE "api[_-]?key|secret|password|1[3-9][0-9]{9}" -- .
 | 材料 | 口径 | 证据 | 当前状态 | 责任人 |
 | --- | --- | --- | --- | --- |
 | PPT | 10 页，`materials/ppt.pdf` | T1-1 产出 | ❌ 未开始（11/23–11/26） | T1 |
-| 演示视频 | 3–5 分钟，mp4 + 字幕，一次成 | `materials/`（不入仓） | ❌ 依赖 T1-1 脚本；分镜框架见 `w4-video-storyboard.md` | T3 |
-| README 90 秒可跑 | §4 命令序列在干净环境按序跑通 | 干净环境录屏/日志 | 🟡 README 状态表数字过期，封版前按 `w4-doc-finalization-notes.md` 回填 | T3 |
+| 演示视频 | 3–5 分钟，mp4 + 字幕，一次成 | `materials/`（不入仓） | 🟡 初版成片 `medpal-draft-v2-sub.mp4`（3:15，1080p，无音轨）在本地 `D:\华为ict\eval-out\`；初赛公告材料不含视频，按降级备份处理，未补录差分镜头 | T3 |
+| README 90 秒可跑 | §4 命令序列在干净环境按序跑通 | 干净环境录屏/日志 | 🟡 根 README 数字已按 #40 新基线回填（70 卡 / 264 锚点 / 169 passed）；干净环境按序跑通的录屏/日志待封版前留证 | T3 |
 | tag `v1.0` | 封版 main commit 打 Annotated tag | `git ls-remote --tags origin` 见 v1.0 | ❌ 未打；封版后由 T1 执行 push tag，T3 核对远端可见 | T1 / T3 |
 
 ## 3 红线（任一不过即不封版）
