@@ -9,7 +9,7 @@
   },
   "version": {
     "value": "v1",
-    "captured_at": "2026-11-22T19:04:00+08:00",
+    "captured_at": "2026-12-01T00:54:26+08:00",
     "supersedes": null
   },
   "sensitivity": "synthetic",
@@ -85,12 +85,12 @@
     {
       "anchor_id": "AST-2026-1fcd14#p2.t1.r1",
       "kind": "table_row",
-      "text": "2026-11-01WBC |  | 5.6 |  | 4-10"
+      "text": "2026-11- | 01WBC | 5.6 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p2.t1.r2",
       "kind": "table_row",
-      "text": "2026-12-01WBC |  | 6.2 |  | 4-10"
+      "text": "2026-12- | 01WBC | 6.2 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p2.pre",
@@ -105,5 +105,5 @@
     "status": "ready"
   },
   "ingested_by": "T5",
-  "created_at": "2026-11-22T19:04:00+08:00"
+  "created_at": "2026-12-01T00:54:26+08:00"
 }

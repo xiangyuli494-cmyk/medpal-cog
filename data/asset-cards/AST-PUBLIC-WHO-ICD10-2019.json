@@ -1,0 +1,24 @@
+{
+  "asset_id": "AST-PUBLIC-WHO-ICD10-2019",
+  "title": "WHO ICD-10 2019 K25至K28编码层级 摘述",
+  "modality": "text",
+  "source": {
+    "type": "public_standard_summary",
+    "url": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=K25",
+    "version": "ICD-10 WHO 2019",
+    "retrieved_at": "2026-12-01",
+    "text_kind": "structured classification summary"
+  },
+  "anchors": [
+    {
+      "anchor_id": "AST-PUBLIC-WHO-ICD10-2019#hierarchy",
+      "kind": "mapping",
+      "text": "K25为胃溃疡，K26为十二指肠溃疡，K27为部位未特指的消化性溃疡。K25至K28使用第四位.7表示慢性且不伴出血或穿孔，故K25.7属于K25，K26.7属于K26，K27.7属于K27。",
+      "original_locator": "K25-K28 fourth-character subdivisions .7 and category K25/K26/K27"
+    }
+  ],
+  "sensitivity": "public",
+  "version": {
+    "value": "ICD-10 WHO 2019"
+  }
+}

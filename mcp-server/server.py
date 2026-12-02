@@ -587,9 +587,7 @@ def onto_rollback(target: str = "", version: str = "", note: str = "") -> dict:
             return _err("target_required", "要写回滚到哪个版本，比如 v0.9")
         # 合法性以 version 表为准：快照文件可能是手工留下的、或是别的库拷过来的，
         # 「文件存在」不等于「这个版本在这个库里发布过」。
-        registered = conn.execute(
-            "SELECT 1 FROM version WHERE version = ?", (target,)
-        ).fetchone()
+        registered = conn.execute("SELECT 1 FROM version WHERE version = ?", (target,)).fetchone()
         if not registered:
             return _err(
                 "version_not_registered",
@@ -782,17 +780,36 @@ def skill_export(trace_id: str, name: str = "") -> dict:
 
 @mcp.tool()
 def kb_search(query: str, top_k: int = 5, mode: str = "hybrid") -> dict:
-    """透传 Nexent 知识库检索（未配置 KB_ENDPOINT 时返回配置提示）。"""
+    """查询真实Nexent混合检索；未配置原生接口时使用本地资产全文检索。"""
     endpoint = os.environ.get("KB_ENDPOINT", "")
-    if not endpoint:
-        return _err(
-            "kb_not_configured",
-            "设置 KB_ENDPOINT 后由 Nexent 混合检索承担；否则直接用平台 search-knowledge-base 技能",
-            query=query,
-        )
-    return _ok(
-        query=query, mode=mode, top_k=top_k, results=[], note="stub：接入 Nexent /knowledge 接口"
-    )
+    if endpoint:
+        from nexent_knowledge import search as native_search
+
+        try:
+            return native_search(
+                endpoint,
+                os.environ.get("KB_INDEX", ""),
+                os.environ.get("KB_COOKIE_JAR", ""),
+                query,
+                top_k,
+            )
+        except Exception as exc:
+            return _err(
+                "native_kb_failed",
+                f"Nexent检索失败：{type(exc).__name__}；核对登录及知识库状态",
+                query=query,
+            )
+    if mode not in {"hybrid", "fulltext", "local_fulltext"}:
+        return _err("unsupported_mode", "本地补全只支持全文检索，不支持向量检索", query=query)
+    from local_knowledge import search
+
+    conn = _conn()
+    try:
+        return search(conn, query, top_k)
+    except Exception as exc:
+        return _err("local_kb_failed", f"本地检索失败：{type(exc).__name__}", query=query)
+    finally:
+        conn.close()
 
 
 @mcp.tool()

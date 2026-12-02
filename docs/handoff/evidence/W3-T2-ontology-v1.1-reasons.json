@@ -1,6 +1,6 @@
 {
   "version": "v1.1",
-  "diff_id": "DF-REPAIR-07750dd5",
+  "diff_id": "DF-REPAIR-3b71075f",
   "items": [
     {
       "action": "deprecate",
@@ -45,10 +45,32 @@
       "why": "「确诊依赖胃镜」是 K27 的检查句，不是症状诊断"
     },
     {
-      "action": "deprecate",
-      "triple_id": "T-2efdbc76",
-      "triple": "K27 -[requires_exam]-> EX-36cc73",
-      "why": "与 EX-HP-BT 同义，重复节点；保留已有呼气试验边"
+      "action": "revise",
+      "triple_id": "T-c8ca9f4c",
+      "triple": "K21 -[aligned_to_standard]-> ICD10-K21",
+      "from": {
+        "asset_id": "AST-2026-000137",
+        "anchor_id": "AST-2026-000137#s1.h"
+      },
+      "to": {
+        "asset_id": "AST-LOCAL-ICD-MAPPING",
+        "anchor_id": "AST-LOCAL-ICD-MAPPING#K21"
+      },
+      "why": "改引项目别名表映射，非临床事实证据"
+    },
+    {
+      "action": "revise",
+      "triple_id": "T-7778da48",
+      "triple": "K29 -[aligned_to_standard]-> ICD10-K29",
+      "from": {
+        "asset_id": "AST-2026-000137",
+        "anchor_id": "AST-2026-000137#s1.h"
+      },
+      "to": {
+        "asset_id": "AST-LOCAL-ICD-MAPPING",
+        "anchor_id": "AST-LOCAL-ICD-MAPPING#K29"
+      },
+      "why": "改引项目别名表映射，非临床事实证据"
     },
     {
       "action": "revise",
@@ -115,10 +137,10 @@
         "anchor_id": "AST-2026-000137#s3.p1.c1"
       },
       "to": {
-        "asset_id": "AST-2026-5c2a0d",
-        "anchor_id": "AST-2026-5c2a0d#s3.p1.c1"
+        "asset_id": "AST-2026-000137",
+        "anchor_id": "AST-2026-000137#s3.p1.c1"
       },
-      "why": "pathway_05 检查项目行列出「幽门螺杆菌检测」"
+      "why": "pathway_k27 明写「消化性溃疡患者需要做幽门螺杆菌呼气试验」"
     },
     {
       "action": "revise",

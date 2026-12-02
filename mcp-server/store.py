@@ -161,18 +161,16 @@ def stable_asset_id(card) -> str:
     p = Path(src)
     if not p.is_absolute():
         p = ROOT / p
-    raw = p.read_bytes().replace(b"\r\n", b"\n") if p.is_file() else (
-        str(card.get("title", "")) + "|" + src
-    ).encode()
+    raw = (
+        p.read_bytes().replace(b"\r\n", b"\n")
+        if p.is_file()
+        else (str(card.get("title", "")) + "|" + src).encode()
+    )
     return "AST-" + datetime.now(CST).strftime("%Y") + "-" + hashlib.sha1(raw).hexdigest()[:6]
 
 
 def upsert_asset(conn, card):
-    aid = (
-        card.get("asset_id")
-        or canonical_asset_id(card)
-        or stable_asset_id(card)
-    )
+    aid = card.get("asset_id") or canonical_asset_id(card) or stable_asset_id(card)
     conn.execute(
         "INSERT OR REPLACE INTO asset "
         "(asset_id,title,modality,source_json,version_json,sensitivity,"
@@ -234,9 +232,12 @@ def add_triple(conn, t, version="v0.9"):
         return None
     # 确定性 id：同样的 (head, rel, tail) 永远得到同样的 triple_id，
     # 否则每次 seed 都会重写快照，diff 里全是噪声。
-    tid = t.get("triple_id") or ("T-" + hashlib.sha1(
-        f"{t['head']['id']}|{t['rel']}|{t['tail']['id']}".encode("utf-8")
-    ).hexdigest()[:8])
+    tid = t.get("triple_id") or (
+        "T-"
+        + hashlib.sha1(
+            f"{t['head']['id']}|{t['rel']}|{t['tail']['id']}".encode("utf-8")
+        ).hexdigest()[:8]
+    )
     prov = t.get("provenance", {})
     conn.execute(
         "INSERT INTO triple "
@@ -377,6 +378,9 @@ def kg_query(conn, seeds, max_hops=2, rel_filter=None, limit=20):
                                     "confidence": r["confidence"],
                                 }
                             )
+                            scope = json.loads(r["standard_json"] or "{}").get("evidence_scope")
+                            if scope:
+                                steps[-1]["evidence_scope"] = scope
                     score = round(sum(s["confidence"] for s in steps) / max(1, len(steps)), 3)
                     paths.append(
                         {
@@ -497,6 +501,25 @@ def align(conn, text):
     t = (text or "").strip()
     if not t:
         return {"ok": False, "reason": "empty_input"}
+    # Canonical IDs already in the active graph do not need an alias surface entry.
+    canonical = conn.execute(
+        "SELECT head_type AS entity_type FROM triple WHERE head_id=? AND status='active' "
+        "UNION SELECT tail_type AS entity_type FROM triple WHERE tail_id=? AND status='active'",
+        (t, t),
+    ).fetchone()
+    if canonical:
+        import re
+
+        return {
+            "ok": True,
+            "input": t,
+            "match": "exact",
+            "resolved_by": "canonical_id",
+            "code": t,
+            "scheme": "ICD-10" if re.fullmatch(r"[A-Z]\d{2}(?:\.\d+)?", t) else "local",
+            "entity_type": canonical["entity_type"],
+            "confidence": 1.0,
+        }
     row = conn.execute("SELECT * FROM alias WHERE surface = ?", (t,)).fetchone()
     how = "exact"
     if not row:
