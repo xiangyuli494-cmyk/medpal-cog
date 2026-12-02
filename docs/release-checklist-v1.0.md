@@ -1,76 +1,56 @@
-# v1.0 封版材料核对表（W4 T3-2）
+# 赛题三封版材料核对表
 
-> 用途：11/30 封版前逐项打勾，证据位与口径对齐 `docs/冲刺计划-1130.md` §10.6。
-> 状态约定：✅ 已闭环　🟡 代码在仓、待云端/人工回填证据　❌ 缺口待补　➖ 非本仓范围
-> 封版时本表所有数字必须能被旁边命令复现；写不出复现命令的数字不进对外材料。
+本表保留 W4 的 R1–R5 判定口径，状态对应 [2026-12-02 赛题三发布包](https://github.com/xiangyuli494-cmyk/medpal-cog/releases/tag/contest3-2026-12-02)。发布基线为 `713fe36`、本体 v1.2。状态和数字以旁边的复现命令或证据文件为准。
 
-## 0 封版命令序列（干净环境跑一遍，留日志）
+## 0 干净目录复现
+
+在新克隆的目录执行。种子初始化会重建默认数据库。
 
 ```bash
-# 0) 干净 clone + 新 venv，装依赖（运行依赖 + 开发依赖；selfcheck/pytest/ruff 在后者）
+git fetch origin tag contest3-2026-12-02
+git switch --detach contest3-2026-12-02
 python -m pip install -r requirements.txt -r requirements-dev.txt
-
-# 1) 建库 + 灌样本
 python mcp-server/seed.py --reset
 python tools/ingest_all.py
-
-# 2) 一键自检（骨架/测试/评测/骨架/契约五步）
-python tools/selfcheck.py
-
-# 3) 回归测试
-python -m pytest tests -o addopts="" -q
-
-# 4) 终版闸门（R1–R5 结构 + 指标）
-python tools/acceptance.py --stage final --with-eval
-
-# 5) 两套同口径评测（v1 30 条 / v0 20 条），报告落 eval/reports/
-python eval/run_eval.py --dataset eval/dataset/v1.jsonl --out eval/reports/final-v1
-python eval/run_eval.py --dataset eval/dataset/v0.jsonl --out eval/reports/final-v0
-
-# 6) 红线扫描：无密钥、无真实患者数据。
-#    说明：下面的正则会命中命令自身里的 secret/password 字样，以及字段名等正常候选；
-#    不能以「输出为空」为通过标准。逐条复核每个候选：允许保留的写明依据（字段名/示例串/文档命令），
-#    确认没有未处理的真实密钥、患者数据或手机号泄露后才算通过；不要删扫描，也不要忽略全部命中。
-git grep -nE "api[_-]?key|secret|password|1[3-9][0-9]{9}" -- .
+python mcp-server/ontology_repair.py
+python mcp-server/ontology_release.py
+python skeleton.py
+python -m pytest tests -o addopts="" -q -rs
+python -m ruff check .
+python tools/acceptance.py --stage final --with-eval --no-seed
 ```
+
+干净目录已复现 80 条活跃关系，基础冒烟、188 项工程测试和 Ruff 均通过。原规则验收保留 23 PASS、2 FAIL、3 MANUAL，原始记录见「附件/核验记录/acceptance-original.txt」。
 
 ## 1 R1–R5 逐项核对
 
-| 项 | 判定口径（§10.6） | 复现命令 / 证据位 | 当前状态 | 责任人 |
-| --- | --- | --- | --- | --- |
-| R1 多模态资产 | 卡 ≥61；三类样本各 ≥20；卡字段无缺（asset_id/title/modality/anchors/entities） | `acceptance.py` A-05/A-06；`web/ledger.html`；`data/asset-cards/` | 🟡 入库 70 行；封版前在干净库复跑回填卡数/锚点数 | T3 |
-| R2 本体与对齐 | 三元组 ≥50；锚点覆盖 100%；ICD-10 对齐率 ≥90%；版本号单调；每次 commit 有 changelog | `acceptance.py` A-07/A-08/A-09；`kg_query` 抽检；`version` 表 | ❌ main 37 条 / #31 分支 44 条，未达 50；A-07 口径待 T1 拍（降 40 同步 R-05 或继续补数据） | T2 / T1 |
-| R3 MCP + Skills | 10 工具 + 3 Skill 包；契约校验过；Nexent 内可调用 | A-11/A-12；`tools/validate_trace.py`；M-2 远程可达、M-3 控制台 10 工具 | 🟡 10 工具/3 Skill 在仓、CI 契约校验绿；Nexent 实连截图待 T1 云端回传 | T1 / T3 |
-| R4 多跳与溯源 | 三跳可跑；溯源完整率 ≥0.85；trace_id 可回放；skill_export 出模板 | `eval/reports/*.md`；`web/trace.html` 回放；`skill_export` 导出件 | 🟡 B-06 溯源 1.000；三跳跨文档 0%（路径同文档）；模板导出件待 T1-2 产物落仓 | T1 / T2 |
-| R5 Nexent 可运行 | 现场提问 → 科室 → 检查 → 证据链，连跑 3 次不炸 | 录屏 + 会话 json（`agent/sessions/`） | ❌ 待 T1 在 Nexent 实跑 3 遍并回传会话记录；本机无 daemon 无法代跑 | T1 |
+| 项 | W4 判定口径 | v1.2 发布证据与当前状态 | 责任人 |
+| --- | --- | --- | --- |
+| R1 多模态资产 | ≥61 张卡，三类样本各 ≥20，必填字段齐全 | 72 份文件资产卡、268 个锚点。数据库另有 1 项项目编码映射。原生知识库为 71 份资料、267 段。查资产卡、数据说明及全新目录复现记录。 | T3 |
+| R2 本体与对齐 | ≥50 条关系，锚点覆盖 100%，ICD-10 对齐率 ≥90%，版本递增并留 changelog | v0.9、v1.0、v1.1、v1.2 分别为 37、44、40、80 条有效关系，A-07 数量项已达标。查 v1.2 快照、80 条来源审核及 A-08/A-09 原始记录。编码冲突修复见 [#43](https://github.com/xiangyuli494-cmyk/medpal-cog/issues/43)。 | T2 / T1 |
+| R3 MCP + Skill | 10 工具、3 Skill，Nexent 内可调用 | 已有本机容器协议验证、平台调试截图及原生 Agent 导入记录。现场可达性以演示环境实测为准。 | T1 / T3 |
+| R4 多跳与溯源 | 三跳、记录完整率 ≥0.85、决策链回放和 Skill 导出 | 四条预设路径均达到指定终点。指定三跳含分类边。独立 Agent 复用 Skill 生成新决策链 `TR-20261201-B828`。历史自动验收的 B-05 和 B-08 仍未达标，相关原始报告保留。 | T1 / T2 |
+| R5 Nexent 可运行 | 连续运行并记录科室、检查与证据链 | 本机 Nexent 4 道预设题均完成独立原生核验。另有 40 次自然问题平台运行，正式 Agent 执行的 8 次均有决策链。待核留出题和导出引用见 [#44](https://github.com/xiangyuli494-cmyk/medpal-cog/issues/44)。 | T1 / T3 |
 
-## 2 材料项（§10.6「材料」行）
+历史主分支工程提交 `8acc221` 为 70 份文件资产卡、264 个锚点、v1.1 的 40 条有效关系。复跑回传应注明提交号、标签或补丁状态。
 
-| 材料 | 口径 | 证据 | 当前状态 | 责任人 |
-| --- | --- | --- | --- | --- |
-| PPT | 10 页，`materials/ppt.pdf` | T1-1 产出 | ❌ 未开始（11/23–11/26） | T1 |
-| 演示视频 | 3–5 分钟，mp4 + 字幕，一次成 | `materials/`（不入仓） | ❌ 依赖 T1-1 脚本；分镜框架见 `w4-video-storyboard.md` | T3 |
-| README 90 秒可跑 | §4 命令序列在干净环境按序跑通 | 干净环境录屏/日志 | 🟡 README 状态表数字过期，封版前按 `w4-doc-finalization-notes.md` 回填 | T3 |
-| tag `v1.0` | 封版 main commit 打 Annotated tag | `git ls-remote --tags origin` 见 v1.0 | ❌ 未打；封版后由 T1 执行 push tag，T3 核对远端可见 | T1 / T3 |
+## 2 材料核对
 
-## 3 红线（任一不过即不封版）
+| 材料 | 当前状态 | 责任人 |
+| --- | --- | --- |
+| 两份 Word | 开发设计采用赛题三官方模板，智能体配置说明附原生界面和示例。可在发布包根目录核对。 | T1 |
+| Nexent、数据与 MCP | 发布包含 Agent JSON 与原生导出、三份 Skill、知识数据、源码和复现说明。 | T1 / T2 |
+| 答辩 PPT 与 PDF | 已纳入发布包。16 页，含 14 页主讲和 2 页备查。 | T1 |
+| 模拟业务验证 | 报告、冻结题本、40 次运行、逐题核对与本体候选实验均已随包发布。延迟为平台响应时间。 | T1 / T3 |
+| 演示视频 | 暂缓。队内初版作为备份，见 [视频分镜](w4-video-storyboard.md)。 | T3 |
+| 发布与复现 | [发布标签](https://github.com/xiangyuli494-cmyk/medpal-cog/releases/tag/contest3-2026-12-02) 对应固定源码提交，下载资产提供 SHA-256。源码集成状态见 [#45](https://github.com/xiangyuli494-cmyk/medpal-cog/pull/45)。 | T1 |
 
-- [ ] 仓库内无密钥、无真实患者数据、无真实手机号/身份证/医疗单据原图（第 0 节第 6 条扫描结果逐条复核：字段名/示例串/文档命令等允许项写明依据，未处理的真实泄露清零；不以扫描输出为空作为通过标准）。
-- [ ] README / 交接单 / 方案里的每个数字都有复现命令；空分母、只报最好一题的指标不写。
-- [ ] 新增文档已进 `docs/README.md` 文档地图（§10.7 反例：文档没进地图不算完成）。
-- [ ] `tools/acceptance.py --stage final --with-eval` 除 MANUAL 项外无 FAIL；已知缺口（A-07、B-05/B-08）在交接单如实写明，未靠改阈值/挑金标准凑绿。
-- [ ] `materials/` 不入仓（§10.6）；mp4/ppt 只留本地与交付盘，不进 git。
+## 3 交付复核
 
-## 4 封版后 tag 流程（备忘）
+- [ ] 逐条核对展示数字的提交号、日期、分母与原始记录。
+- [ ] 在目标环境复跑：核对 MCP 接入、原文锚点、决策链和引用导出。
+- [ ] 为留出题和本体修复保留失败案例，沿用原验收阈值。
+- [ ] 复核下载文件完整性，排查凭据、私有会话及个人数据。
+- [ ] 更新发布包时重新核对官方文件名、版本和材料 SHA-256。
 
-```bash
-# 1) 确认 main 已是封版 commit、CI 全绿、核对表全勾
-git log --oneline -1
-# 2) 打 Annotated tag（T1 执行，T3 核对）
-git tag -a v1.0 -m "MedPal-Cog v1.0：10 工具 / 3 Skill / 30 条评测 / 本体 v1.0"
-git push origin v1.0
-# 3) 远端核对
-git ls-remote --tags origin
-```
-
-> tag 不指向未合并的 PR 分支；先合 main、再打 tag。周轻量 tag `w1…w3` 由 T1 在每周闸门后补打，不阻塞 v1.0。
+现场讲解顺序见 [评审动线](judge-guide.md)。
