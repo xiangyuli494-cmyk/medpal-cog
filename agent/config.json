@@ -59,6 +59,20 @@
   ],
   "platform_options": {
     "enable_protocol_repair_retry": true,
-    "max_steps": 16
+    "max_steps": 20
+  },
+  "delivery": {
+    "source_baseline": "8acc22197b7561f85203035c163606fdebd8facd",
+    "local_date": "2026-12-01",
+    "ontology_version": "v1.2",
+    "native_agent_id": 3,
+    "local_published_version": "Final v5",
+    "knowledge_backend": "nexent-native-hybrid",
+    "knowledge_binding": "专用kb_search MCP适配器；Agent内置知识库选择器未勾选",
+    "index_name": "1-120f0eca961d4ab688b86f244676110f",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "dimensions": 384,
+    "private_auth": "KB_COOKIE_JAR路径由目标运行机提供，不随包分发",
+    "platform_id_remap_required": true
   }
 }
