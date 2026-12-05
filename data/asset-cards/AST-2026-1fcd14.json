@@ -30,52 +30,52 @@
     {
       "anchor_id": "AST-2026-1fcd14#p1.t1.r2",
       "kind": "table_row",
-      "text": "2026-01- | 01WBC | 5.8 | 4-10"
+      "text": "2026-01-01 | WBC | 5.8 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p1.t1.r3",
       "kind": "table_row",
-      "text": "2026-02- | 01WBC | 6.1 | 4-10"
+      "text": "2026-02-01 | WBC | 6.1 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p1.t1.r4",
       "kind": "table_row",
-      "text": "2026-03- | 01WBC | 5.5 | 4-10"
+      "text": "2026-03-01 | WBC | 5.5 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p1.t1.r5",
       "kind": "table_row",
-      "text": "2026-04- | 01WBC | 6.7 | 4-10"
+      "text": "2026-04-01 | WBC | 6.7 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p1.t1.r6",
       "kind": "table_row",
-      "text": "2026-05- | 01WBC | 5.9 | 4-10"
+      "text": "2026-05-01 | WBC | 5.9 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p1.t1.r7",
       "kind": "table_row",
-      "text": "2026-06- | 01WBC | 6.3 | 4-10"
+      "text": "2026-06-01 | WBC | 6.3 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p1.t1.r8",
       "kind": "table_row",
-      "text": "2026-07- | 01WBC | 5.2 | 4-10"
+      "text": "2026-07-01 | WBC | 5.2 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p1.t1.r9",
       "kind": "table_row",
-      "text": "2026-08- | 01WBC | 6.0 | 4-10"
+      "text": "2026-08-01 | WBC | 6.0 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p1.t1.r10",
       "kind": "table_row",
-      "text": "2026-09- | 01WBC | 5.7 | 4-10"
+      "text": "2026-09-01 | WBC | 5.7 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p1.t1.r11",
       "kind": "table_row",
-      "text": "2026-10- | 01WBC | 6.4 | 4-10"
+      "text": "2026-10-01 | WBC | 6.4 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p1.pre",
@@ -85,12 +85,12 @@
     {
       "anchor_id": "AST-2026-1fcd14#p2.t1.r1",
       "kind": "table_row",
-      "text": "2026-11- | 01WBC | 5.6 | 4-10"
+      "text": "2026-11-01 | WBC | 5.6 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p2.t1.r2",
       "kind": "table_row",
-      "text": "2026-12- | 01WBC | 6.2 | 4-10"
+      "text": "2026-12-01 | WBC | 6.2 | 4-10"
     },
     {
       "anchor_id": "AST-2026-1fcd14#p2.pre",
