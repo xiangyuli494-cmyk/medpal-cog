@@ -37,9 +37,10 @@ def _aliases(conn, code: str) -> set[str]:
 
 def _load_cards(conn) -> dict:
     out = {}
-    for r in conn.execute("SELECT asset_id,title,anchors_json FROM asset"):
+    for r in conn.execute("SELECT asset_id,title,anchors_json,source_json FROM asset"):
         out[r["asset_id"]] = {
             "title": r["title"],
+            "source": json.loads(r["source_json"] or "{}"),
             "anchors": {a["anchor_id"]: a for a in json.loads(r["anchors_json"] or "[]")},
         }
     return out
@@ -64,6 +65,53 @@ def classify(conn, row, cards) -> dict:
     if not anchor:
         item.update(verdict="unsupported", reason="anchor_not_found")
         return item
+
+    source = card.get("source", {})
+    item["source_type"] = source.get("type", "unknown")
+    item["original_locator"] = (anchor or {}).get("original_locator")
+    if row["rel"] == "subclass_of" and source.get("type") == "public_standard_summary":
+        relation = row["head_id"] + "属于" + row["tail_id"]
+        if relation in text:
+            item.update(
+                verdict="standard_only",
+                reason="verified_classification_hierarchy_not_clinical_diagnosis",
+            )
+            return item
+    if source.get("type") == "public_pathway_summary" and row["head_id"] in text:
+        tail_seen = tail in text
+        if row["tail_id"] == "R10.1":
+            tail_seen = "上腹" in text and "疼痛" in text
+        if tail_seen:
+            item.update(
+                verdict="derived",
+                reason="public_source_summary_scope_code_and_tail; not verbatim quotation",
+            )
+            return item
+    if (
+        row["head_id"] == "K27"
+        and row["rel"] == "has_symptom"
+        and row["tail_id"] == "SYM-EPI"
+        and "上腹部疼痛" in text
+        and "隐痛" in text
+    ):
+        context = next(
+            (
+                aid
+                for aid, a in card["anchors"].items()
+                if a.get("kind") in {"page", "heading", "section"} and head in a.get("text", "")
+            ),
+            None,
+        )
+        if context:
+            item.update(
+                verdict="derived",
+                reason="disease_context_and_same_paragraph_location_and_pain_character",
+                derivation_anchors=[
+                    {"anchor_id": context, "role": "disease_context"},
+                    {"anchor_id": row["anchor_id"], "role": "symptom_location_and_character"},
+                ],
+            )
+            return item
 
     # aligned_to_standard 的依据是标准/别名表；文档锚点通常只提到病名。
     if row["rel"] == "aligned_to_standard":

@@ -120,6 +120,18 @@ def _pdf_is_heading(line: str) -> bool:
     return bool(PDF_SECTION_RE.match(s))
 
 
+def _verified_pdf_rows(path: Path) -> dict:
+    """Use reviewed transcriptions only for the exact original PDF bytes."""
+    manifest = Path(__file__).resolve().parents[1] / "data/pdf-row-corrections.json"
+    corrections = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
+    entry = corrections.get(path.name)
+    if entry is None:
+        return {}
+    if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+        raise ValueError("verified_pdf_source_changed: review the source again")
+    return entry["rows"]
+
+
 class PdfParser:
     modality = "pdf_text"
 
@@ -159,6 +171,8 @@ class PdfParser:
 
         pages = doc.page_count
         try:
+            verified_rows = _verified_pdf_rows(path)
+            verified_seen = set()
             for pno, page in enumerate(doc, start=1):
                 # 1. 提取表格
                 try:
@@ -168,6 +182,13 @@ class PdfParser:
                 for tno, table in enumerate(getattr(tables, "tables", []) or [], start=1):
                     for rno, row in enumerate(table.extract(), start=1):
                         text = " | ".join("" if c is None else str(c) for c in row)
+                        suffix = "p%d.t%d.r%d" % (pno, tno, rno)
+                        if suffix in verified_rows:
+                            correction = verified_rows[suffix]
+                            if text not in (correction["before"], correction["after"]):
+                                raise ValueError("verified_pdf_row_changed: " + suffix)
+                            text = correction["after"]
+                            verified_seen.add(suffix)
                         if not text.strip(" |"):
                             continue
                         blocks.append(Block(
@@ -256,9 +277,11 @@ class PdfParser:
                             )
                     else:
                         skipped_short += 1
+            if verified_seen != set(verified_rows):
+                raise ValueError("verified_pdf_rows_missing")
         except Exception as e:
             doc.close()
-            return ParsedDoc(path.stem, self.modality, blocks, anchors, {
+            return ParsedDoc(path.stem, self.modality, [], [], {
                 "pages": pages,
                 "skipped_short_paragraphs": skipped_short,
                 "error": f"解析异常: {str(e)[:100]}",
