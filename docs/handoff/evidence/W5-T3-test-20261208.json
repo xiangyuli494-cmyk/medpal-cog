@@ -1,0 +1,70 @@
+{
+  "schema": "medpal-cog/test-evidence/v1",
+  "task": "e4f9c03 全量测试独立实跑留证（T3 侧）",
+  "generated_at": "2026-12-08T20:58:00+08:00",
+  "commit": {
+    "sha": "e4f9c030ab12cd0472d4f243be598b9cfb1c3770",
+    "short": "e4f9c03",
+    "committed_at": "2026-12-06T00:06:12+08:00",
+    "checkout": "detached worktree"
+  },
+  "environment": {
+    "os": "Windows, 64-bit",
+    "python": "3.10.8",
+    "pymupdf": "1.28.2",
+    "pytest": "9.1.1",
+    "note": "本机隔离副本环境，非交付环境（交付环境为 Python 3.12 + PyMuPDF 1.26.6）"
+  },
+  "commands": [
+    "python -m pytest --collect-only -q",
+    "python -m pytest -q -rs"
+  ],
+  "results": [
+    {
+      "run": "A",
+      "condition": "副本已完成 seed --reset + ingest_all + ontology_repair + ontology_release（本体 v1.2，含 medpal.db）",
+      "collected": 193,
+      "passed": 192,
+      "skipped": 1,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "skipped_detail": [
+        "tests/test_trace_schema.py:141 — 缺 tmp/trace.json，先跑 python skeleton.py"
+      ]
+    },
+    {
+      "run": "B",
+      "condition": "同副本仅代码检出，无 medpal.db",
+      "collected": 193,
+      "passed": 189,
+      "skipped": 4,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "skipped_detail": [
+        "tests/test_trace_schema.py 共 4 项 — 缺 seed 库与 tmp/trace.json"
+      ]
+    }
+  ],
+  "collected_breakdown": {
+    "total": 193,
+    "note": "193 = 发布线 188 项 + 新增 5 项（tests/test_verified_pdf_rows.py）"
+  },
+  "interpretation": {
+    "can_support": [
+      "e4f9c03 在 Python 3.10.8 / PyMuPDF 1.28.2 下全量无失败用例",
+      "新增 5 个 WBC 边界用例在本环境全部通过",
+      "跳过项均由测试数据前置条件缺失引起，非代码缺陷"
+    ],
+    "cannot_support": [
+      "不能替代交付环境结果（Python 3.12 + PyMuPDF 1.26.6 的 188 passed / 0 skipped）",
+      "不能等同 12/5 本地候选 193 项的既有记录",
+      "不能进入发布线结论"
+    ],
+    "known_variance": "PyMuPDF 版本差异会改变跨页表格列切分；2.x 下会产出既非 before 也非 after 的形态，触发 verified_pdf_row_changed 失败关闭，属保护机制正确动作。"
+  },
+  "raw_log": "W5-T3-test-20261208.txt",
+  "operator": "T3",
+  "statement": "本文件只记录本地工程核验，不替代平台复核与交付环境结论。"
+}
