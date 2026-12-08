@@ -17,7 +17,7 @@
 | 资产卡 | 72 张 |
 | 本体关系 | v1.1 = 40 → v1.2 = 80 |
 | `ontology_v1.2.jsonl` | 与提交版无差异，manifest_hash `3197833bf9b0b0ca` |
-| 知识库段落 | 267（`kb_search` 报 `indexed_passages`） |
+| 知识库段落 | 267（`kb_search` 报 `indexed_passages`，来自离线 FTS5 后端；Nexent 原生索引进验证另见发布提交记录，两者不同后端，不互证） |
 | 资产卡内容 | 与提交版逐字一致，差异仅 CRLF 与文件末尾换行 |
 
 ## 关键坑：只跑到第 3 步会得到 40 条

@@ -58,13 +58,15 @@
       "跳过项均由测试数据前置条件缺失引起，非代码缺陷"
     ],
     "cannot_support": [
-      "不能替代交付环境结果（Python 3.12 + PyMuPDF 1.26.6 的 188 passed / 0 skipped）",
+      "不能替代交付环境结果（Python 3.12.6 / PyMuPDF 1.26.6，补齐 skeleton.py 后 193 passed / 0 skipped，由 T1 在精确提交上复核）",
       "不能等同 12/5 本地候选 193 项的既有记录",
       "不能进入发布线结论"
     ],
-    "known_variance": "PyMuPDF 版本差异会改变跨页表格列切分；2.x 下会产出既非 before 也非 after 的形态，触发 verified_pdf_row_changed 失败关闭，属保护机制正确动作。"
+    "known_variance": "PyMuPDF 版本差异会改变跨页表格列切分。可复核事实：1.28.2 复现 before 形态（表头外 12 行错列）；1.27.2.3 解析同一 PDF 得 15 个锚点（13 个表格锚点 + 表格外 2 个）。更高 2.x 分支曾观察到第三种形态（既非 before 也非 after，触发 verified_pdf_row_changed 失败关闭），但该次观察未留具体小版本与原始输出，按未复核线索记录，不作结论。"
   },
-  "raw_log": "W5-T3-test-20261208.txt",
+  "raw_log": "W5-T3-test-20261208.txt（A 的进度与跳过项，旧）",
+  "raw_log_b": "W5-T3-test-20261208-B-full.txt（B 的原始输出，含 4 条跳过原因与汇总行 189 passed, 4 skipped in 8.86s）",
+  "raw_log_a": "W5-T3-test-20261208-A-full.txt（A 的完整输出，含汇总行 192 passed, 1 skipped in 8.60s）",
   "operator": "T3",
   "statement": "本文件只记录本地工程核验，不替代平台复核与交付环境结论。"
 }
