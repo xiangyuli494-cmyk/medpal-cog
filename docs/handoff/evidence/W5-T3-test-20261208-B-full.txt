@@ -1,0 +1,9 @@
+........................................................................ [ 37%]
+........................................................................ [ 74%]
+....................ss.s..s......................                        [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_trace_schema.py:82: 缺 seed 库，先跑 python mcp-server/seed.py
+SKIPPED [1] tests\test_trace_schema.py:104: 缺 seed 库，先跑 python mcp-server/seed.py
+SKIPPED [1] tests\test_trace_schema.py:141: 缺 tmp/trace.json，先跑 python skeleton.py
+SKIPPED [1] tests\test_trace_schema.py:187: 缺 seed 库
+189 passed, 4 skipped in 8.86s
