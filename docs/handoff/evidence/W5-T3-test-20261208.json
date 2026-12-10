@@ -16,9 +16,10 @@
     "note": "本机隔离副本环境，非交付环境（交付环境为 Python 3.12 + PyMuPDF 1.26.6）"
   },
   "commands": [
-    "python -m pytest --collect-only -q",
-    "python -m pytest -q -rs"
+    "python -m pytest -o addopts= --collect-only -q",
+    "python -m pytest -o addopts= -q -rs"
   ],
+  "command_note": "仓库 pyproject.toml 的 addopts 已含 -q，直接再加 -q 会叠成 -qq 吞掉汇总行；复现时用 -o addopts= 清空仓库默认项。A/B 的计数与跳过原因来自同一套用例，原始日志见 raw_log_a / raw_log_b；-o addopts= --collect-only 复跑得 193 collected。",
   "results": [
     {
       "run": "A",
