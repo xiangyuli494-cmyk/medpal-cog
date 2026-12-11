@@ -1,0 +1,120 @@
+{
+  "trace_id": "TR-20261210-911B",
+  "question": "反复头痛伴头晕，现有资料建议查哪些项目？",
+  "agent_version": "v1.0",
+  "ontology_version": "v1.2",
+  "elapsed_ms": 0,
+  "created_at": "2026-12-10T16:41:39+08:00",
+  "steps": [
+    {
+      "i": 1,
+      "op": "retrieve",
+      "in": [
+        "反复头痛",
+        "头晕",
+        "检查项目"
+      ],
+      "out": [
+        "AST-2026-17b719#p1.pre",
+        "AST-2026-510cda#p1.pre"
+      ],
+      "evidence": [
+        "AST-2026-17b719#p1.pre",
+        "AST-2026-510cda#p1.pre"
+      ],
+      "confidence": 0.2,
+      "ref": "kb_search",
+      "detail": "backend=nexent-native-hybrid, mode=hybrid, top_k=5；命中均为消化系统/胸痛资料，与头痛头晕无关"
+    },
+    {
+      "i": 2,
+      "op": "std_align",
+      "in": [
+        "头痛",
+        "头晕"
+      ],
+      "out": [
+        "unmapped:头痛",
+        "unmapped:头晕"
+      ],
+      "evidence": [],
+      "confidence": 0.0,
+      "ref": "std_align",
+      "detail": "两者均 ok=false, reason=unmapped，进入待对齐队列"
+    },
+    {
+      "i": 3,
+      "op": "kg_query",
+      "in": [
+        "头痛",
+        "头晕"
+      ],
+      "out": [
+        "unresolved:头痛",
+        "unresolved:头晕"
+      ],
+      "evidence": [],
+      "confidence": 0.0,
+      "ref": "kg_query",
+      "detail": "max_hops=2, ontology_version=v1.2, paths=0, reason=no_path"
+    },
+    {
+      "i": 4,
+      "op": "retrieve",
+      "in": [
+        "头痛 头晕 神经系统 检查"
+      ],
+      "out": [
+        "AST-2026-000137#s3.h",
+        "AST-2026-0f9f8b#s3.h"
+      ],
+      "evidence": [
+        "AST-2026-000137#s3.h",
+        "AST-2026-0f9f8b#s3.h"
+      ],
+      "confidence": 0.1,
+      "ref": "kb_search",
+      "detail": "第二轮检索，仅命中各路径的“检查项目”标题行，score=0.20，无头痛头晕实质内容"
+    },
+    {
+      "i": 5,
+      "op": "retrieve",
+      "in": [
+        "头痛 头晕 血压 头颅影像 血常规"
+      ],
+      "out": [
+        "AST-2026-000137#s2.p1.c3",
+        "AST-2026-000137#s3.p1.c3"
+      ],
+      "evidence": [
+        "AST-2026-000137#s2.p1.c3",
+        "AST-2026-000137#s3.p1.c3"
+      ],
+      "confidence": 0.1,
+      "ref": "kb_search",
+      "detail": "第三轮检索，仍为消化性溃疡路径内容，无新增相关证据"
+    },
+    {
+      "i": 6,
+      "op": "get_asset_card",
+      "in": [
+        "头痛",
+        "头晕"
+      ],
+      "out": [
+        "count=0",
+        "count=0"
+      ],
+      "evidence": [],
+      "confidence": 0.0,
+      "ref": "get_asset_card",
+      "detail": "按实体查资产卡均为 0 条，确认库内无头痛/头晕相关资产"
+    }
+  ],
+  "gaps": [
+    "知识库无头痛/头晕相关文档段落（三轮检索均未命中实质内容）",
+    "本体 v1.2 未收录“头痛”“头晕”实体，std_align 与 kg_query 均 unresolved",
+    "缺少神经内科/耳鼻喉科相关临床路径或检查项目表",
+    "缺少患者血压、既往史、用药等可用于分诊的补充信息"
+  ]
+}
