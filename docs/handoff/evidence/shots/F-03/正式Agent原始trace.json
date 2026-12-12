@@ -1,0 +1,114 @@
+{
+  "trace_id": "TR-20261210-C7DA",
+  "question": "消化性溃疡患者长期自行服用布洛芬（NSAIDs），需要做哪些检查？用药上有哪些禁忌依据？",
+  "agent_version": "agent_3_v5",
+  "ontology_version": "v1.2",
+  "elapsed_ms": 0,
+  "created_at": "2026-12-10T13:59:21+08:00",
+  "steps": [
+    {
+      "i": 1,
+      "op": "retrieve",
+      "in": [
+        "消化性溃疡",
+        "布洛芬",
+        "NSAIDs",
+        "检查",
+        "禁忌"
+      ],
+      "out": [
+        "AST-2026-000137#s4.p1.c2",
+        "AST-2026-000137#s3.p1.c1",
+        "AST-2026-000137#s3.p1.c2",
+        "AST-2026-17b719#p1.t1.r3",
+        "AST-2026-5c2a0d#s3.p1.c1",
+        "AST-2026-6b56ca#p1.s1.p1"
+      ],
+      "evidence": [
+        "AST-2026-000137#s4.p1.c2",
+        "AST-2026-000137#s3.p1.c1",
+        "AST-2026-000137#s3.p1.c2",
+        "AST-2026-17b719#p1.t1.r3",
+        "AST-2026-5c2a0d#s3.p1.c1",
+        "AST-2026-6b56ca#p1.s1.p1"
+      ],
+      "confidence": 0.9,
+      "ref": "kb_search",
+      "detail": "backend=nexent-native-hybrid, mode=hybrid, top_k=6"
+    },
+    {
+      "i": 2,
+      "op": "kg_query",
+      "in": [
+        "消化性溃疡",
+        "布洛芬"
+      ],
+      "out": [
+        "T-9faec7df",
+        "T-40a1a815",
+        "T-a691e6a0",
+        "T-ccc86a97",
+        "T-ec3ff384"
+      ],
+      "evidence": [
+        "AST-2026-000137#s4.p1.c2",
+        "AST-2026-5c2a0d#s3.p1.c1",
+        "AST-2026-5c2a0d#s2.p1.c1"
+      ],
+      "confidence": 0.88,
+      "ref": "kg_query",
+      "detail": "max_hops=2, ontology=v1.2, 布洛芬-contraindicated_for->消化性溃疡"
+    },
+    {
+      "i": 3,
+      "op": "kg_query",
+      "in": [
+        "消化性溃疡",
+        "布洛芬"
+      ],
+      "out": [
+        "T-44e58302",
+        "T-1817e0a1",
+        "T-177b801f",
+        "T-f3b37f85",
+        "T-b19d3b40",
+        "T-cc1bef55",
+        "T-c9f168c6",
+        "T-de84e5f9"
+      ],
+      "evidence": [
+        "AST-PUBLIC-WHO-ICD10-2019#hierarchy",
+        "AST-PUBLIC-CMA-2012-ULCER#required-exams"
+      ],
+      "confidence": 0.85,
+      "ref": "kg_query",
+      "detail": "max_hops=3, 经 K27.7 subclass_of 分类节点取检查项；分类关系不构成患者确诊"
+    },
+    {
+      "i": 4,
+      "op": "get_asset_card",
+      "in": [
+        "AST-2026-000137",
+        "AST-PUBLIC-CMA-2012-ULCER"
+      ],
+      "out": [
+        "15 anchors",
+        "3 anchors"
+      ],
+      "evidence": [
+        "AST-2026-000137#s4.p1.c3",
+        "AST-2026-000137#s5.p1.c1",
+        "AST-PUBLIC-CMA-2012-ULCER#gastric-endoscopy"
+      ],
+      "confidence": 0.9,
+      "ref": "get_asset_card",
+      "detail": "核对锚点真实存在"
+    }
+  ],
+  "gaps": [
+    "知识库未收录指南推荐强度/GRADE 等级",
+    "未收录粪便抗原试验条目",
+    "未收录 NSAIDs 与抗血小板/抗凝/糖皮质激素/SSRI 联用的具体出血风险量化证据",
+    "未收录 PPI 联用保护的具体推荐条款"
+  ]
+}

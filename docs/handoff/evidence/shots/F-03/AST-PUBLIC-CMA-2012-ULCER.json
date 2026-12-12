@@ -1,0 +1,37 @@
+{
+  "asset_id": "AST-PUBLIC-CMA-2012-ULCER",
+  "title": "中华医学会 胃十二指肠溃疡临床路径 县级医院2012年版 摘述",
+  "modality": "text",
+  "source": {
+    "type": "public_pathway_summary",
+    "url": "https://www.cma.org.cn/art/2018/10/17/art_1542_108.html",
+    "version": "县级医院2012年版",
+    "retrieved_at": "2026-12-01",
+    "text_kind": "faithful structured summary, not verbatim quotation",
+    "limitations": "历史公开资料用于工程复现；不作为现行诊疗或处方指导"
+  },
+  "anchors": [
+    {
+      "anchor_id": "AST-PUBLIC-CMA-2012-ULCER#scope-symptoms",
+      "kind": "paragraph",
+      "text": "本临床路径覆盖无并发症胃十二指肠溃疡，所列编码为K25.7、K26.7、K27.7。症状依据包括反酸和慢性上腹疼痛。",
+      "original_locator": "一（一）适用对象；一（二）诊断依据第1项"
+    },
+    {
+      "anchor_id": "AST-PUBLIC-CMA-2012-ULCER#required-exams",
+      "kind": "paragraph",
+      "text": "对K25.7、K26.7、K27.7所适用的住院路径，列出的必需检查包括血常规、尿常规、大便常规加潜血、肝功能、肾功能、电解质、凝血功能以及胃镜和黏膜活检；活检检查包含幽门螺杆菌检测。",
+      "original_locator": "一（六）住院期间检查项目第1项"
+    },
+    {
+      "anchor_id": "AST-PUBLIC-CMA-2012-ULCER#gastric-endoscopy",
+      "kind": "paragraph",
+      "text": "路径对胃溃疡患者提出尽早完成尚未进行的胃镜检查，并对胃溃疡病灶常规进行活检。",
+      "original_locator": "一（七）胃镜检查第1项"
+    }
+  ],
+  "sensitivity": "public",
+  "version": {
+    "value": "县级医院2012年版"
+  }
+}
