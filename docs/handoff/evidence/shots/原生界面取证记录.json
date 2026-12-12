@@ -1,0 +1,75 @@
+{
+  "baseline": "3aad9d8",
+  "patch": "e4f9c03",
+  "ontology": "v1.2",
+  "timezone": "Asia/Shanghai",
+  "agent": "MedPal-Cog Final 20261201",
+  "model": "deepseek-chat",
+  "runs": {
+    "F-03": {
+      "sentAt": "2026-12-10T05:58:47.173Z",
+      "question": "消化性溃疡患者长期自行服用布洛芬，需要做哪些检查？用药上有什么禁忌依据？",
+      "firstBrowserRun": true,
+      "url": "http://127.0.0.1:3000/zh/workbench",
+      "answerTraceIds": [],
+      "publicAnchor": true,
+      "answerLinkCount": 0,
+      "citationClick": {
+        "before": "http://127.0.0.1:3000/zh/workbench",
+        "after": "http://127.0.0.1:3000/zh/workbench",
+        "visibleLinks": 0,
+        "tabs": 1,
+        "target": "AST-PUBLIC-CMA-2012-ULCER#required-exams",
+        "result": "点击文本锚点后页面未跳转。"
+      },
+      "subagentTraceIds": [
+        "TR-20261210-C7DA"
+      ],
+      "visibleRunTitle": "消化性溃疡用药检查",
+      "observedSubagent": true,
+      "visiblePublicFullAnchor": "AST-PUBLIC-CMA-2012-ULCER#required-exams",
+      "conversationId": 15,
+      "conversationCreated": 1796882336000,
+      "conversationUpdated": 1796882362000,
+      "serverMessageIds": [
+        23,
+        24
+      ],
+      "serverSentAt": "2026-12-10T13:58:56+08:00",
+      "observedToolNamesFromConversation": [
+        "search_memory",
+        "health",
+        "read_skill_md",
+        "kb_search",
+        "kg_query",
+        "get_asset_card",
+        "trace_write",
+        "final_answer"
+      ]
+    },
+    "F-09": {
+      "sentAt": "2026-12-10T06:05:27.851Z",
+      "question": "反复头痛伴头晕，现有资料建议查哪些项目？",
+      "firstBrowserRun": true,
+      "url": "http://127.0.0.1:3000/zh/workbench",
+      "observedTools": [
+        "search_memory"
+      ],
+      "observedSubagent": false,
+      "answerLinkCount": 0,
+      "answerTraceIds": [],
+      "visibleRunTitle": "头痛头晕检查建议",
+      "conversationId": 16,
+      "conversationCreated": 1796882734000,
+      "conversationUpdated": 1796882735000,
+      "serverMessageIds": [
+        25,
+        26
+      ],
+      "serverSentAt": "2026-12-10T14:05:34+08:00",
+      "observedToolNamesFromConversation": [
+        "search_memory"
+      ]
+    }
+  }
+}

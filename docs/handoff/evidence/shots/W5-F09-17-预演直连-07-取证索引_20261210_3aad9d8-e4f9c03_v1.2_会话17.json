@@ -1,0 +1,29 @@
+{
+  "entry": "http://127.0.0.1:3000/zh/newchat?agent_id=3",
+  "sentAt": "2026-12-10T08:41:28.108Z",
+  "question": "反复头痛伴头晕，现有资料建议查哪些项目？",
+  "agent": "MedPal-Cog Final 20261201",
+  "captureUrl": "http://127.0.0.1:3000/zh/newchat?agent_id=3",
+  "traceIds": [
+    "TR-20261210-911B"
+  ],
+  "conversation_id": "17",
+  "saved_agent_id": 3,
+  "tool_names": [
+    "search_memory",
+    "health",
+    "read_skill_md",
+    "kb_search",
+    "std_align",
+    "std_align",
+    "kg_query",
+    "kb_search",
+    "kb_search",
+    "get_asset_card",
+    "get_asset_card",
+    "trace_write",
+    "final_answer"
+  ],
+  "trace_id": "TR-20261210-911B",
+  "chat_mode": "execution"
+}
